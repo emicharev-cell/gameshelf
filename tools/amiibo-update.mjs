@@ -15,13 +15,14 @@ const list = Object.entries(db.amiibos).map(([key, a]) => {
   return {
     id: h,
     name: a.name,
-    game: nice(db.game_series['0x' + h.slice(0, 3)] || 'Otros'),
     series: nice(db.amiibo_series['0x' + h.slice(12, 14)] || 'Otros'),
+    game: nice(db.game_series['0x' + h.slice(0, 3)] || 'Otros'),
     type: TYPES['0x' + h.slice(6, 8)] || 'figura',
     date: r.eu || r.na || r.jp || r.au || null,
     region: r.eu ? 'eu' : r.na ? 'na' : r.jp ? 'jp' : r.au ? 'au' : null,
   };
-}).sort((a, b) => (a.date || '9999').localeCompare(b.date || '9999') || a.name.localeCompare(b.name));
+}).map(a => (a.series === 'Super Smash Bros.' ? { ...a, game: 'Super Smash Bros.' } : a)) // los de la serie Smash van a su propia franquicia
+  .sort((a, b) => (a.date || '9999').localeCompare(b.date || '9999') || a.name.localeCompare(b.name));
 
 fs.writeFileSync('data/amiibo.json', JSON.stringify({ source: SRC, updated_at: new Date().toISOString(), amiibo: list }));
 const t = {}; list.forEach(a => t[a.type] = (t[a.type] || 0) + 1);
