@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-11-28T21:23:51.597Z",
+ "updated_at": "2026-11-28T21:24:05.566Z",
  "games": [
   {
    "id": 1,
@@ -1371,7 +1371,7 @@
    "format": "fisico",
    "edition": null,
    "region": "PAL",
-   "status": "jugando",
+   "status": "completado",
    "rating": null,
    "hours": 14.8,
    "hours_source": "exophase",
@@ -1382,7 +1382,7 @@
    "exophase_id": "528461",
    "last_played": "2024-02-28",
    "added_at": "2026-11-23 20:59:19",
-   "updated_at": "2026-11-23 21:23:50",
+   "updated_at": "2026-11-28 21:24:04",
    "in_exophase": true,
    "exophase_title": "Puyo Puyo Tetris",
    "release_eu": "2017-04-28"
