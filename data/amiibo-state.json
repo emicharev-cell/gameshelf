@@ -550,6 +550,9 @@
   },
   "x-grace": {
    "hidden": true
+  },
+  "x-leon": {
+   "hidden": true
   }
  },
  "hidden_games": []
