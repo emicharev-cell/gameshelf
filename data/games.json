@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-11-28T21:24:05.566Z",
+ "updated_at": "2026-11-28T21:24:34.643Z",
  "games": [
   {
    "id": 1,
@@ -1653,7 +1653,7 @@
    "format": "fisico",
    "edition": null,
    "region": "PAL",
-   "status": "jugando",
+   "status": "completado",
    "rating": null,
    "hours": 6.9,
    "hours_source": "exophase",
@@ -1664,7 +1664,7 @@
    "exophase_id": "522769",
    "last_played": "2024-02-28",
    "added_at": "2026-11-23 20:59:19",
-   "updated_at": "2026-11-23 22:50:28",
+   "updated_at": "2026-11-28 21:24:33",
    "in_exophase": true,
    "exophase_title": "Super Mario Party",
    "release_eu": "2018-10-05",
