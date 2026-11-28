@@ -462,6 +462,21 @@
   },
   "x-young-zelda": {
    "want": 3
+  },
+  "x-mario-luma": {
+   "want": 3
+  },
+  "x-rosalina-lumas": {
+   "want": 3
+  },
+  "x-captain-toad-talking-flower": {
+   "want": 3
+  },
+  "x-elephant-mario": {
+   "want": 3
+  },
+  "x-poplin-prince-florian": {
+   "want": 3
   }
  },
  "hidden_games": []
