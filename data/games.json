@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-11-28T21:17:52.480Z",
+ "updated_at": "2026-11-28T21:18:02.863Z",
  "games": [
   {
    "id": 1,
@@ -520,7 +520,7 @@
    "region": "PAL",
    "status": "completado",
    "rating": null,
-   "hours": 21,
+   "hours": 21.05,
    "hours_source": "manual",
    "notes": null,
    "copies": 1,
@@ -529,7 +529,7 @@
    "exophase_id": null,
    "last_played": "2026-11-28",
    "added_at": "2026-11-23 20:59:19",
-   "updated_at": "2026-11-28 21:17:51",
+   "updated_at": "2026-11-28 21:18:01",
    "in_exophase": false,
    "release_eu": "2017-03-03",
    "cover_locked": true
