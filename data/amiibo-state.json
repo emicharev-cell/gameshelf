@@ -447,6 +447,15 @@
   },
   "00080100042f1a02": {
    "want": 3
+  },
+  "x-samus-metroid-ravenous": {
+   "want": 3
+  },
+  "x-samus-metroid-suit": {
+   "want": 3
+  },
+  "x-chozo-statue": {
+   "want": 3
   }
  },
  "hidden_games": []
