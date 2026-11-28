@@ -1,12 +1,5 @@
 {
  "version": 1,
- "items": {
-  "0008000000030002": {
-   "want": 2,
-   "own": true
-  }
- },
- "hidden_games": [
-  "Monster Hunter"
- ]
+ "items": {},
+ "hidden_games": []
 }
