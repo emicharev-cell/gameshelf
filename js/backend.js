@@ -5,10 +5,10 @@
 // · El token llega en el fragmento (#k=...) del QR: el fragmento nunca se envía a ningún servidor,
 //   se guarda en localStorage del dispositivo y se borra de la barra de direcciones.
 // Expone api(url, {method, body}) con las mismas rutas que tenía el servidor Node, para que la UI no cambie.
-import { normalizePlatform, normTitle, bestMatch, round1, parseHours } from './util.js?v=202611262005';
-import { parseCSV, parseRetroArch, parseExophase } from './importers.js?v=202611262005';
-import { searchCovers } from './covers.js?v=202611262005';
-import { identifyItem, identifyShelf, setVisionKey, visionAvailable } from './vision.js?v=202611262005';
+import { normalizePlatform, normTitle, bestMatch, round1, parseHours } from './util.js?v=202611282001';
+import { parseCSV, parseRetroArch, parseExophase } from './importers.js?v=202611282001';
+import { searchCovers } from './covers.js?v=202611282001';
+import { identifyItem, identifyShelf, setVisionKey, visionAvailable } from './vision.js?v=202611282001';
 
 // ---------------------------------------------------------------- Configuración del repo
 const DEFAULT = { owner: 'emicharev-cell', repo: 'gameshelf', branch: 'main' };
@@ -228,6 +228,91 @@ async function flush() {
     for (const [k, v] of snap.dirty) markDirty(k, v);
     snap.created.forEach(x => created.add(x)); snap.deleted.forEach(x => deleted.add(x));
     if (snap.retro) retroDirty = true;
+    onSaveState('error', e.message);
+    throw e;
+  }
+}
+
+// ---------------------------------------------------------------- Amiibo
+// La lista completa (data/amiibo.json) es estática; tus marcas van en data/amiibo-state.json, un archivo aparte
+// para que la sincronización diaria de Exophase y las ediciones de juegos nunca choquen con ellas.
+// Estado: { items: { <id>: { own, want (0-3), hidden, img } }, hidden_games: [franquicias ocultas] }
+const AM_PATH = 'data/amiibo-state.json';
+let am = { version: 1, items: {}, hidden_games: [] }, amSha = null, amLoaded = null;
+const amDirty = new Set();   // 'i:<id>' o 'hidden_games'
+let amTimer = null, amSaving = Promise.resolve();
+
+export async function loadAmiibo() {
+  amLoaded ||= (async () => {
+    const [cat] = await Promise.all([
+      fetch('data/amiibo.json', { cache: 'no-cache' }).then(r => r.json()),
+      (async () => {
+        try {
+          if (creds.gh && verified) {
+            const f = await gh(`/contents/${AM_PATH}?ref=${REPO.branch}`);
+            amSha = f.sha;
+            am = JSON.parse(b64decode(f.content));
+          } else {
+            const r = await fetch(`${AM_PATH}?t=${Date.now()}`, { cache: 'no-store' });
+            if (r.ok) am = await r.json();
+          }
+        } catch (e) { if (e.status !== 404) console.warn('amiibo-state:', e.message); }
+        am.items ||= {}; am.hidden_games ||= [];
+      })(),
+    ]);
+    return cat.amiibo;
+  })();
+  return amLoaded;
+}
+export const amiiboState = () => am;
+
+const amEditorCheck = () => { if (!(creds.gh && verified)) throw err('Modo solo lectura: escanea el QR de editor para hacer cambios.', 403); };
+export function setAmiibo(id, patch) {
+  amEditorCheck();
+  const it = { ...(am.items[id] || {}), ...patch };
+  for (const k of Object.keys(it)) if (it[k] === false || it[k] === 0 || it[k] === null || it[k] === '') delete it[k];
+  if (Object.keys(it).length) am.items[id] = it; else delete am.items[id];
+  amDirty.add('i:' + id);
+  scheduleAmiibo();
+}
+export function setAmiiboHiddenGames(list) {
+  amEditorCheck();
+  am.hidden_games = [...new Set(list)].sort();
+  amDirty.add('hidden_games');
+  scheduleAmiibo();
+}
+function scheduleAmiibo() {
+  onSaveState('pending');
+  clearTimeout(amTimer);
+  amTimer = setTimeout(() => { amSaving = amSaving.then(flushAmiibo).catch(() => {}); }, 1500);
+}
+async function flushAmiibo() {
+  const keys = new Set(amDirty); amDirty.clear();
+  if (!keys.size) return;
+  const body = () => ({ message: `GameShelf: amiibo (${keys.size} ${keys.size === 1 ? 'cambio' : 'cambios'})`, content: b64encode(JSON.stringify(am, null, 1)), branch: REPO.branch, ...(amSha ? { sha: amSha } : {}) });
+  onSaveState('saving');
+  try {
+    let res;
+    for (let attempt = 0; ; attempt++) {
+      try { res = await gh(`/contents/${AM_PATH}`, { method: 'PUT', body: body() }); break; }
+      catch (e) {
+        if ((e.status !== 409 && e.status !== 422) || attempt >= 3) throw e;
+        // guardado desde otro dispositivo: traemos lo último y aplicamos solo nuestros cambios
+        const f = await gh(`/contents/${AM_PATH}?ref=${REPO.branch}`);
+        const remote = JSON.parse(b64decode(f.content));
+        remote.items ||= {}; remote.hidden_games ||= [];
+        const local = am; // incluye cambios hechos mientras se guardaba (siguen en amDirty)
+        for (const k of new Set([...keys, ...amDirty])) {
+          if (k === 'hidden_games') remote.hidden_games = local.hidden_games;
+          else { const id = k.slice(2); if (local.items[id]) remote.items[id] = local.items[id]; else delete remote.items[id]; }
+        }
+        am = remote; amSha = f.sha;
+      }
+    }
+    amSha = res.content.sha;
+    onSaveState('saved');
+  } catch (e) {
+    keys.forEach(k => amDirty.add(k));
     onSaveState('error', e.message);
     throw e;
   }

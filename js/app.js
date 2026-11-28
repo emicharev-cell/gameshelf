@@ -1,8 +1,9 @@
 // GameShelf — frontend (vanilla JS, sin build).
-import { esc, toast, fileToDataUrl, debounce } from './lib.js?v=202611262005';
-import { api, load, claimFromHash, saveCreds, clearCreds, getCreds, hasCreds, editorLink, publicUrl, exportJSON, setSaveListener, checkWrite, REPO } from './backend.js?v=202611262005';
-import { PLAT, platStyle, coverSrc, fallbackCover, wireCovers } from './platforms.js?v=202611262005';
-import { parseHours } from './util.js?v=202611262005';
+import { esc, toast, fileToDataUrl, debounce } from './lib.js?v=202611282001';
+import { api, load, claimFromHash, saveCreds, clearCreds, getCreds, hasCreds, editorLink, publicUrl, exportJSON, setSaveListener, checkWrite, REPO } from './backend.js?v=202611282001';
+import { PLAT, platStyle, coverSrc, fallbackCover, wireCovers } from './platforms.js?v=202611282001';
+import { renderAmiibo } from './amiibo.js?v=202611282001';
+import { parseHours } from './util.js?v=202611282001';
 
 // ---------------------------------------------------------------- Estado
 const STATUS = {
@@ -250,7 +251,15 @@ function render(soft = false) {
   $('#empty').hidden = list.length > 0;
   const root = $('#catalog');
   const scroll = window.scrollY;
-  document.body.classList.toggle('view-retro', state.view === 'retro' || state.view === 'consoles');
+  document.body.classList.toggle('view-retro', ['retro', 'consoles', 'amiibo'].includes(state.view));
+  if (state.view === 'amiibo') {
+    $('#empty').hidden = true;
+    renderAmiibo(root, {
+      editor: editor(), q: state.q, openModal: (h, o) => openModal(h, o), closeModal,
+      onCount: (n, total) => { $('#resultCount').textContent = `${n} amiibo (de ${total})`; },
+    });
+    return;
+  }
   if (state.view === 'consoles') {
     root.innerHTML = renderConsoles();
     $('#empty').hidden = true;
