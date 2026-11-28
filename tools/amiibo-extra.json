@@ -1,0 +1,286 @@
+{
+ "source": "https://amiibo.fandom.com/wiki/List_of_amiibo",
+ "note": "Amiibo que aún no están en AmiiboAPI. tools/amiibo-update.mjs los añade si la base de datos no los tiene.",
+ "amiibo": [
+  {
+   "id": "x-elephant-mario",
+   "name": "Elephant Mario",
+   "series": "Super Mario Bros.",
+   "game": "Super Mario",
+   "type": "figura",
+   "date": "2026-03-26",
+   "region": "ww",
+   "img": "img/amiibo/elephant-mario.webp"
+  },
+  {
+   "id": "x-poplin-prince-florian",
+   "name": "Poplin & Prince Florian",
+   "series": "Super Mario Bros.",
+   "game": "Super Mario",
+   "type": "figura",
+   "date": "2026-03-26",
+   "region": "ww",
+   "img": "img/amiibo/poplin-prince-florian.webp"
+  },
+  {
+   "id": "x-captain-toad-talking-flower",
+   "name": "Captain Toad & Talking Flower",
+   "series": "Super Mario Bros.",
+   "game": "Super Mario",
+   "type": "figura",
+   "date": "2026-03-26",
+   "region": "ww",
+   "img": "img/amiibo/captain-toad-talking-flower.webp"
+  },
+  {
+   "id": "x-mario-luma",
+   "name": "Mario & Luma",
+   "series": "Super Mario Bros.",
+   "game": "Super Mario",
+   "type": "figura",
+   "date": "2026-04-02",
+   "region": "ww",
+   "img": "img/amiibo/mario-luma.webp"
+  },
+  {
+   "id": "x-rosalina-lumas",
+   "name": "Rosalina & Lumas",
+   "series": "Super Mario Bros.",
+   "game": "Super Mario",
+   "type": "figura",
+   "date": "2026-04-02",
+   "region": "ww",
+   "img": "img/amiibo/rosalina-lumas.webp"
+  },
+  {
+   "id": "x-shiver-splatoon-raiders",
+   "name": "Shiver (Splatoon Raiders)",
+   "series": "Splatoon",
+   "game": "Splatoon",
+   "type": "figura",
+   "date": "2026-07-23",
+   "region": "ww",
+   "img": "img/amiibo/shiver-splatoon-raiders.webp"
+  },
+  {
+   "id": "x-frye-splatoon-raiders",
+   "name": "Frye (Splatoon Raiders)",
+   "series": "Splatoon",
+   "game": "Splatoon",
+   "type": "figura",
+   "date": "2026-07-23",
+   "region": "ww",
+   "img": "img/amiibo/frye-splatoon-raiders.webp"
+  },
+  {
+   "id": "x-big-man-splatoon-raiders",
+   "name": "Big Man (Splatoon Raiders)",
+   "series": "Splatoon",
+   "game": "Splatoon",
+   "type": "figura",
+   "date": "2026-07-23",
+   "region": "ww",
+   "img": "img/amiibo/big-man-splatoon-raiders.webp"
+  },
+  {
+   "id": "x-mineru-s-construct",
+   "name": "Mineru's Construct",
+   "series": "The Legend of Zelda",
+   "game": "The Legend of Zelda",
+   "type": "figura",
+   "date": "2026-09-17",
+   "region": "ww",
+   "img": "img/amiibo/mineru-s-construct.webp"
+  },
+  {
+   "id": "x-young-link-ocarina-of-time",
+   "name": "Young Link Ocarina Of Time",
+   "series": "The Legend of Zelda",
+   "game": "The Legend of Zelda",
+   "type": "figura",
+   "date": "2027",
+   "region": "ww",
+   "img": null
+  },
+  {
+   "id": "x-young-zelda",
+   "name": "Young Zelda",
+   "series": "The Legend of Zelda",
+   "game": "The Legend of Zelda",
+   "type": "figura",
+   "date": "2027",
+   "region": "ww",
+   "img": "img/amiibo/young-zelda.webp"
+  },
+  {
+   "id": "x-ratha",
+   "name": "Ratha",
+   "series": "Monster Hunter",
+   "game": "Monster Hunter",
+   "type": "figura",
+   "date": "2026-03-13",
+   "region": "ww",
+   "img": "img/amiibo/ratha.webp"
+  },
+  {
+   "id": "x-ratha-v",
+   "name": "Ratha V",
+   "series": "Monster Hunter",
+   "game": "Monster Hunter",
+   "type": "figura",
+   "date": "2026-03-13",
+   "region": "ww",
+   "img": "img/amiibo/ratha-v.webp"
+  },
+  {
+   "id": "x-rudy",
+   "name": "Rudy",
+   "series": "Monster Hunter",
+   "game": "Monster Hunter",
+   "type": "figura",
+   "date": "2026-03-13",
+   "region": "ww",
+   "img": "img/amiibo/rudy.webp"
+  },
+  {
+   "id": "x-samus-metroid-ravenous",
+   "name": "Samus (Metroid Ravenous)",
+   "series": "Metroid",
+   "game": "Metroid",
+   "type": "figura",
+   "date": "2027-01-28",
+   "region": "ww",
+   "img": "img/amiibo/samus-metroid-ravenous.webp"
+  },
+  {
+   "id": "x-samus-metroid-suit",
+   "name": "Samus (Metroid Suit)",
+   "series": "Metroid",
+   "game": "Metroid",
+   "type": "figura",
+   "date": "2027-01-28",
+   "region": "ww",
+   "img": "img/amiibo/samus-metroid-suit.webp"
+  },
+  {
+   "id": "x-chozo-statue",
+   "name": "Chozo Statue",
+   "series": "Metroid",
+   "game": "Metroid",
+   "type": "figura",
+   "date": "2027-01-28",
+   "region": "ww",
+   "img": "img/amiibo/chozo-statue.webp"
+  },
+  {
+   "id": "x-invincible-mario-power-up-band",
+   "name": "Invincible Mario Power-Up Band",
+   "series": "Super Nintendo World",
+   "game": "Super Mario",
+   "type": "pulsera",
+   "date": "2026-03-18",
+   "region": "ww",
+   "img": "img/amiibo/invincible-mario-power-up-band.webp"
+  },
+  {
+   "id": "x-toad-my-mario",
+   "name": "Toad (My Mario)",
+   "series": "My Mario Wooden Blocks",
+   "game": "Super Mario",
+   "type": "bloque",
+   "date": "2026-10",
+   "region": "ww",
+   "img": "img/amiibo/toad-my-mario.webp"
+  },
+  {
+   "id": "x-mario-melody-car",
+   "name": "Mario (Melody Car)",
+   "series": "My Mario Wooden Blocks",
+   "game": "Super Mario",
+   "type": "bloque",
+   "date": "2026-10",
+   "region": "ww",
+   "img": "img/amiibo/mario-melody-car.webp"
+  },
+  {
+   "id": "x-meta-knight-shadow-star",
+   "name": "Meta Knight & Shadow Star",
+   "series": "Kirby Air Riders",
+   "game": "Kirby",
+   "type": "figura",
+   "date": "2026-03-05",
+   "region": "ww",
+   "img": "img/amiibo/meta-knight-shadow-star.webp"
+  },
+  {
+   "id": "x-king-dedede-tank-star",
+   "name": "King Dedede & Tank Star",
+   "series": "Kirby Air Riders",
+   "game": "Kirby",
+   "type": "figura",
+   "date": "2026-07-02",
+   "region": "ww",
+   "img": "img/amiibo/king-dedede-tank-star.webp"
+  },
+  {
+   "id": "x-chef-kawasaki-hop-star",
+   "name": "Chef Kawasaki & Hop Star",
+   "series": "Kirby Air Riders",
+   "game": "Kirby",
+   "type": "figura",
+   "date": "2026-09-03",
+   "region": "ww",
+   "img": "img/amiibo/chef-kawasaki-hop-star.webp"
+  },
+  {
+   "id": "x-sword-kirby-dragoon",
+   "name": "Sword Kirby & Dragoon",
+   "series": "Kirby Air Riders",
+   "game": "Kirby",
+   "type": "figura",
+   "date": "2026-11-12",
+   "region": "ww",
+   "img": "img/amiibo/sword-kirby-dragoon.webp"
+  },
+  {
+   "id": "x-noir-dedede-hydra",
+   "name": "Noir Dedede & Hydra",
+   "series": "Kirby Air Riders",
+   "game": "Kirby",
+   "type": "figura",
+   "date": "2026-11-12",
+   "region": "ww",
+   "img": "img/amiibo/noir-dedede-hydra.webp"
+  },
+  {
+   "id": "x-diana",
+   "name": "Diana",
+   "series": "Pragmata",
+   "game": "Pragmata",
+   "type": "figura",
+   "date": "2026-04-17",
+   "region": "ww",
+   "img": "img/amiibo/diana.webp"
+  },
+  {
+   "id": "x-leon",
+   "name": "Leon",
+   "series": "Resident Evil",
+   "game": "Resident Evil",
+   "type": "figura",
+   "date": "2026-07-30",
+   "region": "ww",
+   "img": "img/amiibo/leon.webp"
+  },
+  {
+   "id": "x-grace",
+   "name": "Grace",
+   "series": "Resident Evil",
+   "game": "Resident Evil",
+   "type": "figura",
+   "date": "2026-07-30",
+   "region": "ww",
+   "img": "img/amiibo/grace.webp"
+  }
+ ]
+}

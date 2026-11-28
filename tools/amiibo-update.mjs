@@ -24,6 +24,13 @@ const list = Object.entries(db.amiibos).map(([key, a]) => {
 }).map(a => (a.series === 'Super Smash Bros.' ? { ...a, game: 'Super Smash Bros.' } : a)) // los de la serie Smash van a su propia franquicia
   .sort((a, b) => (a.date || '9999').localeCompare(b.date || '9999') || a.name.localeCompare(b.name));
 
+// Amiibo nuevos que la base de datos aún no tiene (lista mantenida a mano desde la wiki de amiibo, con imagen local)
+const key = s => s.toLowerCase().replace(/(.*?)/g, '').replace(/[^a-z0-9]/g, '');
+const known = new Set(list.map(a => a.game + '|' + key(a.name)));
+const extra = JSON.parse(fs.readFileSync('tools/amiibo-extra.json', 'utf8')).amiibo.filter(a => !known.has(a.game + '|' + key(a.name)));
+list.push(...extra);
+list.sort((a, b) => (a.date || '9999').localeCompare(b.date || '9999') || a.name.localeCompare(b.name));
+console.log(`+ ${extra.length} amiibo recientes de tools/amiibo-extra.json`);
 fs.writeFileSync('data/amiibo.json', JSON.stringify({ source: SRC, updated_at: new Date().toISOString(), amiibo: list }));
 const t = {}; list.forEach(a => t[a.type] = (t[a.type] || 0) + 1);
 console.log(`✔ data/amiibo.json: ${list.length} amiibo`, t);

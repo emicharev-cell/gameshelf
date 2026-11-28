@@ -1,8 +1,8 @@
 // Sección Amiibo: lista completa de amiibo con tus marcas (tengo / quiero con prioridad / ocultos).
-import { esc, toast } from './lib.js?v=202611282001';
-import { loadAmiibo, amiiboState, setAmiibo, setAmiiboHiddenGames } from './backend.js?v=202611282001';
+import { esc, toast } from './lib.js?v=202611282018';
+import { loadAmiibo, amiiboState, setAmiibo, setAmiiboHiddenGames } from './backend.js?v=202611282018';
 
-const IMG = id => `https://raw.githubusercontent.com/N3evin/AmiiboAPI/master/images/icon_${id.slice(0, 8)}-${id.slice(8)}.png`;
+const IMG = a => a.img || `https://raw.githubusercontent.com/N3evin/AmiiboAPI/master/images/icon_${a.id.slice(0, 8)}-${a.id.slice(8)}.png`;
 const TYPE_LABEL = { figura: 'Figuras', tarjeta: 'Tarjetas', lana: 'Lana', pulsera: 'Pulseras', bloque: 'Bloques' };
 const SORTS = {
   game: { label: 'Franquicia', group: a => a.game },
@@ -17,7 +17,12 @@ let list = null;
 const prefs = Object.assign({ filter: 'all', sort: 'game', dir: 1, types: ['figura', 'lana', 'pulsera', 'bloque'] }, JSON.parse(localStorage.getItem('gs_amiibo') || '{}'));
 const savePrefs = () => localStorage.setItem('gs_amiibo', JSON.stringify(prefs));
 
-const fmtDate = (d, r) => (d ? `${d.slice(8, 10)}/${d.slice(5, 7)}/${d.slice(0, 4)}${r && r !== 'eu' ? ` (${r.toUpperCase()})` : ''}` : 'sin fecha');
+const TODAY = new Date().toISOString().slice(0, 10);
+const fmtDate = (d, r) => {
+  if (!d) return 'sin fecha';
+  const txt = d.length === 10 ? `${d.slice(8, 10)}/${d.slice(5, 7)}/${d.slice(0, 4)}` : d.length === 7 ? `${d.slice(5, 7)}/${d.slice(0, 4)}` : d;
+  return txt + (r && !['eu', 'ww'].includes(r) ? ` (${r.toUpperCase()})` : '') + (d.slice(0, 10) > TODAY ? ' · próximamente' : '');
+};
 const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 const st = id => amiiboState().items[id] || {};
 const isHidden = a => !!st(a.id).hidden || amiiboState().hidden_games.includes(a.game);
@@ -54,7 +59,7 @@ function card(a, ed) {
     : `<span class="am-star ${i <= w ? 'on' : ''}">★</span>`).join('');
   return `<div class="am-card${s.own ? ' own' : ''}${w ? ' want' : ''}${hid ? ' hid' : ''}" data-id="${a.id}">
     <div class="am-img">${s.own ? '<span class="am-badge">✓</span>' : ''}
-      <img loading="lazy" alt="" src="${esc(s.img || IMG(a.id))}" onerror="this.closest('.am-img').classList.add('noimg');this.remove()">
+      <img loading="lazy" alt="" src="${esc(s.img || IMG(a))}" onerror="this.closest('.am-img').classList.add('noimg');this.remove()">
       <span class="am-noimg">${ed ? '＋ Añadir imagen' : 'Sin imagen'}</span></div>
     <div class="am-name" title="${esc(a.name)}">${esc(a.name)}</div>
     <div class="am-meta">${esc(a.game)} · ${fmtDate(a.date, a.region)}${a.type !== 'figura' ? ` · ${esc(TYPE_LABEL[a.type].replace(/s$/, '').toLowerCase())}` : ''}</div>
@@ -159,7 +164,7 @@ export async function renderAmiibo(root, { editor, q, openModal, closeModal, onC
     const a = list.find(x => x.id === id), s = st(id), byGame = amiiboState().hidden_games.includes(a.game);
     const body = openModal(`<h2>${esc(a.name)}</h2>
       <p class="lead">${esc(a.game)} · serie ${esc(a.series)} · ${fmtDate(a.date, a.region)}</p>
-      <div class="am-more-img"><img alt="" src="${esc(s.img || IMG(a.id))}" onerror="this.style.display='none'"></div>
+      <div class="am-more-img"><img alt="" src="${esc(s.img || IMG(a))}" onerror="this.style.display='none'"></div>
       <label class="field"><span>Imagen propia (URL)</span><input id="amImg" type="url" placeholder="https://…/amiibo.png" value="${esc(s.img || '')}"></label>
       <p style="color:var(--muted);font-size:13px;margin:4px 0 14px">Déjalo vacío para usar la imagen de la base de datos.</p>
       <div class="row end">
