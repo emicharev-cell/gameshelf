@@ -1,12 +1,30 @@
 {
- "synced_at": "2026-11-28T19:56:23.211Z",
+ "synced_at": "2026-11-28T21:20:53.641Z",
  "games": [
   {
    "id": 1025383,
    "title": "The Legend of Zelda: Ocarina of Time",
    "platform": "Switch 2",
-   "playtime": "24h 6m",
-   "last_played": "2026-11-24",
+   "playtime": "24h 34m",
+   "last_played": "2026-11-28",
+   "status": "partial",
+   "percent": 0
+  },
+  {
+   "id": 681932,
+   "title": "Luigi’s Mansion 2 HD",
+   "platform": "Switch",
+   "playtime": "30m",
+   "last_played": "2026-11-28",
+   "status": "partial",
+   "percent": 0
+  },
+  {
+   "id": 817353,
+   "title": "Mario Kart World",
+   "platform": "Switch 2",
+   "playtime": "34h 25m",
+   "last_played": "2026-11-28",
    "status": "partial",
    "percent": 0
   },
@@ -143,15 +161,6 @@
    "playtime": "183h 22m",
    "last_played": "2026-09-15",
    "status": "complete",
-   "percent": 0
-  },
-  {
-   "id": 817353,
-   "title": "Mario Kart World",
-   "platform": "Switch 2",
-   "playtime": "34h 25m",
-   "last_played": "2026-09-12",
-   "status": "partial",
    "percent": 0
   },
   {
