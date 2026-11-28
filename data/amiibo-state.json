@@ -547,6 +547,9 @@
   },
   "x-diana": {
    "hidden": true
+  },
+  "x-grace": {
+   "hidden": true
   }
  },
  "hidden_games": []
