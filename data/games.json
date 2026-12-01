@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-11-28T21:24:34.643Z",
+ "updated_at": "2026-12-01T10:08:06.251Z",
  "games": [
   {
    "id": 1,
@@ -238,16 +238,16 @@
    "region": "PAL",
    "status": "jugando",
    "rating": null,
-   "hours": 24.5667,
+   "hours": 27,
    "hours_source": "exophase",
    "notes": null,
    "copies": 1,
    "cover_url": "https://assets.nintendo.eu/image/private/f_auto,c_limit,w_992,q_auto:low/ftmsmdf7sffiu1q2o10z",
    "cover_local": "covers/8-mwtu6bzi.jpg",
    "exophase_id": "1025383",
-   "last_played": "2026-11-28",
+   "last_played": "2026-11-29",
    "added_at": "2026-11-23 20:59:19",
-   "updated_at": "2026-11-28 21:20:53",
+   "updated_at": "2026-12-01 10:08:06",
    "in_exophase": true,
    "exophase_title": "The Legend of Zelda: Ocarina of Time",
    "cover_locked": true,

@@ -1,12 +1,12 @@
 {
- "synced_at": "2026-11-30T09:20:58.723Z",
+ "synced_at": "2026-12-01T10:08:06.249Z",
  "games": [
   {
    "id": 1025383,
    "title": "The Legend of Zelda: Ocarina of Time",
    "platform": "Switch 2",
-   "playtime": "24h 34m",
-   "last_played": "2026-11-28",
+   "playtime": "27h",
+   "last_played": "2026-11-29",
    "status": "partial",
    "percent": 0
   },
