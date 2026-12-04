@@ -1,6 +1,6 @@
 // Sección Amiibo: lista completa de amiibo con tus marcas (tengo / quiero con prioridad / ocultos).
-import { esc, toast } from './lib.js?v=202612041700';
-import { loadAmiibo, amiiboState, setAmiibo, setAmiiboHiddenGames } from './backend.js?v=202612041700';
+import { esc, toast } from './lib.js?v=202612041709';
+import { loadAmiibo, amiiboState, setAmiibo, setAmiiboHiddenGames } from './backend.js?v=202612041709';
 
 const IMG = a => a.img || `https://raw.githubusercontent.com/N3evin/AmiiboAPI/master/images/icon_${a.id.slice(0, 8)}-${a.id.slice(8)}.png`;
 const TYPE_LABEL = { figura: 'Figuras', tarjeta: 'Tarjetas', lana: 'Lana', pulsera: 'Pulseras', bloque: 'Bloques' };
