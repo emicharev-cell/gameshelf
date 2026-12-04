@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-04T17:16:22.434Z",
+ "updated_at": "2026-12-04T17:16:40.044Z",
  "games": [
   {
    "id": 1,
@@ -5269,7 +5269,7 @@
    "format": "digital",
    "edition": null,
    "region": "PAL",
-   "status": "pendiente",
+   "status": "jugando",
    "rating": null,
    "hours": 0,
    "hours_source": "manual",
@@ -5280,7 +5280,7 @@
    "exophase_id": null,
    "last_played": null,
    "added_at": "2026-12-04 17:04:45",
-   "updated_at": "2026-12-04 17:04:45",
+   "updated_at": "2026-12-04 17:16:38",
    "release_eu": "2019-09-10"
   },
   {
