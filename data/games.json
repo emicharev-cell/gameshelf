@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-04T17:00:11.155Z",
+ "updated_at": "2026-12-04T17:04:47.203Z",
  "games": [
   {
    "id": 1,
@@ -5195,6 +5195,93 @@
    "updated_at": "2026-11-28 21:20:53",
    "in_exophase": true,
    "exophase_title": "Luigi’s Mansion 2 HD"
+  },
+  {
+   "id": 176,
+   "title": "Inside",
+   "alt_title": "Inside",
+   "platform": "Nintendo Switch",
+   "year": 2018,
+   "genres": [
+    "Plataformas",
+    "Puzle"
+   ],
+   "developer": "Playdead",
+   "publisher": "Playdead",
+   "format": "digital",
+   "edition": null,
+   "region": "PAL",
+   "status": "pendiente",
+   "rating": null,
+   "hours": 0,
+   "hours_source": "manual",
+   "notes": null,
+   "copies": 1,
+   "cover_url": "https://upload.wikimedia.org/wikipedia/en/5/50/INSIDE_Xbox_One_cover_art.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+   "cover_local": "covers/176-inside.png",
+   "exophase_id": null,
+   "last_played": null,
+   "added_at": "2026-12-04 17:04:45",
+   "updated_at": "2026-12-04 17:04:45",
+   "release_eu": "2018-06-28"
+  },
+  {
+   "id": 177,
+   "title": "Limbo",
+   "alt_title": "Limbo",
+   "platform": "Nintendo Switch",
+   "year": 2018,
+   "genres": [
+    "Plataformas",
+    "Puzle"
+   ],
+   "developer": "Playdead",
+   "publisher": "Playdead",
+   "format": "digital",
+   "edition": null,
+   "region": "PAL",
+   "status": "pendiente",
+   "rating": null,
+   "hours": 0,
+   "hours_source": "manual",
+   "notes": null,
+   "copies": 1,
+   "cover_url": "https://upload.wikimedia.org/wikipedia/en/c/cc/Limbo_Box_Art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+   "cover_local": "covers/177-limbo.jpg",
+   "exophase_id": null,
+   "last_played": null,
+   "added_at": "2026-12-04 17:04:45",
+   "updated_at": "2026-12-04 17:04:45",
+   "release_eu": "2018-06-28"
+  },
+  {
+   "id": 178,
+   "title": "Blasphemous",
+   "alt_title": "Blasphemous",
+   "platform": "Nintendo Switch",
+   "year": 2019,
+   "genres": [
+    "Acción",
+    "Metroidvania"
+   ],
+   "developer": "The Game Kitchen",
+   "publisher": "Team17",
+   "format": "digital",
+   "edition": null,
+   "region": "PAL",
+   "status": "pendiente",
+   "rating": null,
+   "hours": 0,
+   "hours_source": "manual",
+   "notes": null,
+   "copies": 1,
+   "cover_url": "https://upload.wikimedia.org/wikipedia/en/c/cd/Blasphemous_%28video_game%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+   "cover_local": "covers/178-blasphemous.jpg",
+   "exophase_id": null,
+   "last_played": null,
+   "added_at": "2026-12-04 17:04:45",
+   "updated_at": "2026-12-04 17:04:45",
+   "release_eu": "2019-09-10"
   }
  ],
  "retro": [
