@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-04T17:16:59.237Z",
+ "updated_at": "2026-12-04T17:17:20.715Z",
  "games": [
   {
    "id": 1,
@@ -1858,7 +1858,7 @@
    "format": "fisico",
    "edition": null,
    "region": "PAL",
-   "status": "pendiente",
+   "status": "jugando",
    "rating": null,
    "hours": 29.2167,
    "hours_source": "manual",
@@ -1869,7 +1869,7 @@
    "exophase_id": null,
    "last_played": "2026-11-24",
    "added_at": "2026-11-23 20:59:19",
-   "updated_at": "2026-11-24 11:53:23",
+   "updated_at": "2026-12-04 17:17:19",
    "gametdb_id": "A2AP",
    "release_eu": "2017-11-17"
   },
