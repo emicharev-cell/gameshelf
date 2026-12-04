@@ -1,9 +1,9 @@
 // GameShelf — frontend (vanilla JS, sin build).
-import { esc, toast, fileToDataUrl, debounce } from './lib.js?v=202611282018';
-import { api, load, claimFromHash, saveCreds, clearCreds, getCreds, hasCreds, editorLink, publicUrl, exportJSON, setSaveListener, checkWrite, REPO } from './backend.js?v=202611282018';
-import { PLAT, platStyle, coverSrc, fallbackCover, wireCovers } from './platforms.js?v=202611282018';
-import { renderAmiibo } from './amiibo.js?v=202611282018';
-import { parseHours } from './util.js?v=202611282018';
+import { esc, toast, fileToDataUrl, debounce } from './lib.js?v=202612041700';
+import { api, load, claimFromHash, saveCreds, clearCreds, getCreds, hasCreds, editorLink, publicUrl, exportJSON, setSaveListener, checkWrite, REPO } from './backend.js?v=202612041700';
+import { PLAT, platStyle, coverSrc, fallbackCover, wireCovers } from './platforms.js?v=202612041700';
+import { renderAmiibo } from './amiibo.js?v=202612041700';
+import { parseHours } from './util.js?v=202612041700';
 
 // ---------------------------------------------------------------- Estado
 const STATUS = {
@@ -20,7 +20,7 @@ const SORTS = {
   title: { label: 'Título (A–Z)', dir: 1, cmp: (a, b) => a.title.localeCompare(b.title, 'es', { sensitivity: 'base' }) },
   year: { label: 'Fecha de lanzamiento (Europa)', dir: -1, cmp: (a, b) => relKey(a).localeCompare(relKey(b)) },
   hours: { label: 'Horas jugadas', dir: -1, cmp: (a, b) => (a.hours || 0) - (b.hours || 0) },
-  platform: { label: 'Plataforma (agrupado)', dir: 1, group: g => g.platform, cmp: (a, b) => platOrder(a.platform) - platOrder(b.platform) || a.platform.localeCompare(b.platform) },
+  platform: { label: 'Plataforma (agrupado)', dir: 1, group: g => g.platform, cmp: (a, b) => platOrder(a.platform) - platOrder(b.platform) || a.platform.localeCompare(b.platform) || (b.hours || 0) - (a.hours || 0) || a.title.localeCompare(b.title) },
   status: { label: 'Estado de progreso', dir: 1, group: g => STATUS[g.status].label, cmp: (a, b) => STATUS[a.status].order - STATUS[b.status].order },
   saga: { label: 'Franquicia (agrupado)', dir: 1, group: g => saga(g), cmp: (a, b) => sagaOrder(a, b) || (relKey(a) || '9999').localeCompare(relKey(b) || '9999') },
   added: { label: 'Añadidos recientemente', dir: -1, cmp: (a, b) => a.added_at.localeCompare(b.added_at) },

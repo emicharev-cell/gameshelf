@@ -1,6 +1,15 @@
 {
- "synced_at": "2026-12-04T12:23:02.822Z",
+ "synced_at": "2026-12-04T17:00:11.154Z",
  "games": [
+  {
+   "id": 1025383,
+   "title": "The Legend of Zelda: Ocarina of Time",
+   "platform": "Switch 2",
+   "playtime": "30h 12m",
+   "last_played": "2026-12-04",
+   "status": "complete",
+   "percent": 0
+  },
   {
    "id": 522737,
    "title": "Animal Crossing: New Horizons",
@@ -8,24 +17,6 @@
    "playtime": "382h 16m",
    "last_played": "2026-12-01",
    "status": "complete",
-   "percent": 0
-  },
-  {
-   "id": 1025383,
-   "title": "The Legend of Zelda: Ocarina of Time",
-   "platform": "Switch 2",
-   "playtime": "27h 15m",
-   "last_played": "2026-12-01",
-   "status": "partial",
-   "percent": 0
-  },
-  {
-   "id": 817351,
-   "title": "Nintendo GameCube – Nintendo Classics",
-   "platform": "Switch 2",
-   "playtime": "25h 25m",
-   "last_played": "2026-12-01",
-   "status": "partial",
    "percent": 0
   },
   {
@@ -42,6 +33,15 @@
    "title": "Nintendo 64 – Nintendo Switch Online",
    "platform": "Switch",
    "playtime": "143h 49m",
+   "last_played": "2026-12-01",
+   "status": "partial",
+   "percent": 0
+  },
+  {
+   "id": 817351,
+   "title": "Nintendo GameCube – Nintendo Classics",
+   "platform": "Switch 2",
+   "playtime": "25h 25m",
    "last_played": "2026-12-01",
    "status": "partial",
    "percent": 0
