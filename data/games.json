@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-04T17:05:50.987Z",
+ "updated_at": "2026-12-04T17:07:54.231Z",
  "games": [
   {
    "id": 1,
@@ -5304,12 +5304,12 @@
    "hours_source": "manual",
    "notes": null,
    "copies": 1,
-   "cover_url": "https://upload.wikimedia.org/wikipedia/en/8/84/StreetPass_Mii_Plaza_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-   "cover_local": "covers/179-plaza-mii-streetpass.jpg",
+   "cover_url": "https://sm.ign.com/t/ign_es/cover/s/streetpass/streetpass-mii-plaza-puzzle-swap_k695.1200.jpg",
+   "cover_local": "covers/179-mx98lpe0.jpg",
    "exophase_id": null,
    "last_played": null,
    "added_at": "2026-12-04 17:05:50",
-   "updated_at": "2026-12-04 17:05:50",
+   "updated_at": "2026-12-04 17:07:54",
    "cover_locked": true,
    "release_eu": "2011-03-25"
   }
