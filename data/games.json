@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-04T17:17:20.715Z",
+ "updated_at": "2026-12-04T18:04:03.426Z",
  "games": [
   {
    "id": 1,
@@ -5300,16 +5300,16 @@
    "region": "PAL",
    "status": "pendiente",
    "rating": null,
-   "hours": 0,
+   "hours": 108.75,
    "hours_source": "manual",
    "notes": null,
    "copies": 1,
    "cover_url": "https://sm.ign.com/t/ign_es/cover/s/streetpass/streetpass-mii-plaza-puzzle-swap_k695.1200.jpg",
    "cover_local": "covers/179-mx98lpe0.jpg",
    "exophase_id": null,
-   "last_played": null,
+   "last_played": "2026-12-04",
    "added_at": "2026-12-04 17:05:50",
-   "updated_at": "2026-12-04 17:07:54",
+   "updated_at": "2026-12-04 18:04:02",
    "cover_locked": true,
    "release_eu": "2011-03-25"
   }
