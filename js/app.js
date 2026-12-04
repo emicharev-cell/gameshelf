@@ -1,9 +1,9 @@
 // GameShelf — frontend (vanilla JS, sin build).
-import { esc, toast, fileToDataUrl, debounce } from './lib.js?v=202612041709';
-import { api, load, claimFromHash, saveCreds, clearCreds, getCreds, hasCreds, editorLink, publicUrl, exportJSON, setSaveListener, checkWrite, REPO } from './backend.js?v=202612041709';
-import { PLAT, platStyle, coverSrc, fallbackCover, wireCovers } from './platforms.js?v=202612041709';
-import { renderAmiibo } from './amiibo.js?v=202612041709';
-import { parseHours } from './util.js?v=202612041709';
+import { esc, toast, fileToDataUrl, debounce } from './lib.js?v=202612041712';
+import { api, load, claimFromHash, saveCreds, clearCreds, getCreds, hasCreds, editorLink, publicUrl, exportJSON, setSaveListener, checkWrite, REPO } from './backend.js?v=202612041712';
+import { PLAT, platStyle, coverSrc, fallbackCover, wireCovers } from './platforms.js?v=202612041712';
+import { renderAmiibo } from './amiibo.js?v=202612041712';
+import { parseHours } from './util.js?v=202612041712';
 
 // ---------------------------------------------------------------- Estado
 const STATUS = {
@@ -20,7 +20,7 @@ const SORTS = {
   title: { label: 'Título (A–Z)', dir: 1, cmp: (a, b) => a.title.localeCompare(b.title, 'es', { sensitivity: 'base' }) },
   year: { label: 'Fecha de lanzamiento (Europa)', dir: -1, cmp: (a, b) => relKey(a).localeCompare(relKey(b)) },
   hours: { label: 'Horas jugadas', dir: -1, cmp: (a, b) => (a.hours || 0) - (b.hours || 0) },
-  platform: { label: 'Plataforma (agrupado)', dir: 1, group: g => g.platform, cmp: (a, b) => platOrder(a.platform) - platOrder(b.platform) || a.platform.localeCompare(b.platform) || (b.hours || 0) - (a.hours || 0) || a.title.localeCompare(b.title) },
+  platform: { label: 'Plataforma (agrupado)', dir: 1, group: g => g.platform, cmp: (a, b) => platAge(a.platform) - platAge(b.platform) || a.platform.localeCompare(b.platform) || (b.hours || 0) - (a.hours || 0) || a.title.localeCompare(b.title) },
   status: { label: 'Estado de progreso', dir: 1, group: g => STATUS[g.status].label, cmp: (a, b) => STATUS[a.status].order - STATUS[b.status].order },
   saga: { label: 'Franquicia (agrupado)', dir: 1, group: g => saga(g), cmp: (a, b) => sagaOrder(a, b) || (relKey(a) || '9999').localeCompare(relKey(b) || '9999') },
   added: { label: 'Añadidos recientemente', dir: -1, cmp: (a, b) => a.added_at.localeCompare(b.added_at) },
@@ -80,14 +80,15 @@ const veteran = g => (g.hours || 0) / Math.max(1, YEAR - (g.year || YEAR) + 1);
 const gem = g => g.status === 'pendiente' ? Date.parse(g.added_at.replace(' ', 'T')) : 9e15;
 let platAvg = {};
 const marathon = g => platAvg[g.platform] ? (g.hours || 0) / platAvg[g.platform] : 0;
-// Consolas de la más reciente a la más antigua (año de lanzamiento; decimales = mes, para desempatar GBA/GameCube, etc.)
+// Orden «Plataforma (agrupado)»: consolas de la más reciente a la más antigua (año de lanzamiento; decimales = mes, para desempatar GBA/GameCube, etc.)
 const PLAT_YEAR = {
   'Nintendo Switch 2': 2025.5, 'Nintendo Switch': 2017.2, 'Wii U': 2012.9, 'Nintendo 3DS': 2011.2, 'Wii': 2006.9, 'Nintendo DS': 2004.9,
   'GameCube': 2001.7, 'Game Boy Advance': 2001.2, 'Nintendo 64': 1996.5, 'Virtual Boy': 1995.6, 'SNES': 1990.9, 'Game Boy': 1989.3, 'NES': 1983.5,
   'PlayStation 5': 2020.9, 'Xbox Series X|S': 2020.85, 'PlayStation 4': 2013.9, 'Xbox One': 2013.89, 'PS Vita': 2011.9, 'PlayStation 3': 2006.9,
   'Xbox 360': 2005.9, 'PSP': 2004.9, 'Xbox': 2001.9, 'PlayStation 2': 2000.2, 'Dreamcast': 1998.9, 'PlayStation': 1994.9, 'Saturn': 1994.8, 'Mega Drive': 1988.8,
 };
-const platOrder = p => (p in PLAT_YEAR ? -PLAT_YEAR[p] : 0);
+const platOrder = p => { const i = Object.keys(PLAT).indexOf(p); return i < 0 ? 999 : i; };
+const platAge = p => (p in PLAT_YEAR ? -PLAT_YEAR[p] : 0); // solo para el orden «Plataforma (agrupado)»
 const ago = d => { const days = Math.round((Date.now() - Date.parse(d.replace(' ', 'T'))) / 864e5); return days > 365 ? `${(days / 365).toFixed(1)} años` : days > 60 ? `${Math.round(days / 30)} meses` : `${days} días`; };
 // Horas como "22 h 49 min" (y "h:mm" en los campos de edición)
 const mins = h => Math.round((h || 0) * 60);
