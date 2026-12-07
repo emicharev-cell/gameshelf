@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-04T18:04:03.426Z",
+ "updated_at": "2026-12-07T17:09:37.415Z",
  "games": [
   {
    "id": 1,
@@ -5032,16 +5032,16 @@
    "region": "PAL",
    "status": "pendiente",
    "rating": null,
-   "hours": 0,
+   "hours": 7.85,
    "hours_source": "manual",
    "notes": null,
    "copies": 1,
    "cover_url": "https://upload.wikimedia.org/wikipedia/en/b/be/PokemonRubySapphireBox.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
    "cover_local": "covers/170-pokemon-rubi.jpg",
    "exophase_id": null,
-   "last_played": null,
+   "last_played": "2026-12-07",
    "added_at": "2026-11-24 11:19:30",
-   "updated_at": "2026-11-24 11:19:30",
+   "updated_at": "2026-12-07 17:09:36",
    "release_eu": "2003-07-25",
    "cover_locked": true
   },
