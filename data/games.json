@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-07T17:14:40.548Z",
+ "updated_at": "2026-12-07T17:40:02.615Z",
  "games": [
   {
    "id": 1,
@@ -5091,16 +5091,16 @@
    "region": "PAL",
    "status": "pendiente",
    "rating": null,
-   "hours": 0,
+   "hours": 17,
    "hours_source": "manual",
    "notes": null,
    "copies": 1,
    "cover_url": "https://upload.wikimedia.org/wikipedia/en/d/d3/Pok%C3%A9mon_Mystery_Dungeon_Blue_and_Red_Rescue_Team_cover_arts.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
    "cover_local": "covers/172-pokemon-mundo-misterioso-equipo-de-rescate-rojo.jpg",
    "exophase_id": null,
-   "last_played": null,
+   "last_played": "2026-12-07",
    "added_at": "2026-11-24 11:19:30",
-   "updated_at": "2026-11-24 11:19:30",
+   "updated_at": "2026-12-07 17:40:01",
    "release_eu": "2006-11-10",
    "cover_locked": true
   },
