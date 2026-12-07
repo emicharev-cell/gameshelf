@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-07T17:09:37.415Z",
+ "updated_at": "2026-12-07T17:14:40.548Z",
  "games": [
   {
    "id": 1,
@@ -5176,7 +5176,7 @@
    ],
    "developer": "Next Level Games / Tantalus",
    "publisher": "Nintendo",
-   "format": "digital",
+   "format": "fisico",
    "edition": null,
    "region": "PAL",
    "status": "jugando",
@@ -5192,7 +5192,7 @@
    "exophase_id": "681932",
    "last_played": "2026-11-28",
    "added_at": "2026-11-28 21:20:53",
-   "updated_at": "2026-11-28 21:20:53",
+   "updated_at": "2026-12-07 17:14:39",
    "in_exophase": true,
    "exophase_title": "Luigi’s Mansion 2 HD"
   },
