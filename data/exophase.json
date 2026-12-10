@@ -1,6 +1,60 @@
 {
- "synced_at": "2026-12-09T10:47:18.526Z",
+ "synced_at": "2026-12-10T10:36:21.139Z",
  "games": [
+  {
+   "id": 522739,
+   "title": "New Super Mario Bros. U Deluxe",
+   "platform": "Switch",
+   "playtime": "3h 16m",
+   "last_played": "2026-12-09",
+   "status": "partial",
+   "percent": 0
+  },
+  {
+   "id": 817353,
+   "title": "Mario Kart World",
+   "platform": "Switch 2",
+   "playtime": "34h 25m",
+   "last_played": "2026-12-07",
+   "status": "partial",
+   "percent": 0
+  },
+  {
+   "id": 524323,
+   "title": "The Legend of Zelda: Skyward Sword HD",
+   "platform": "Switch",
+   "playtime": "38h 42m",
+   "last_played": "2026-12-07",
+   "status": "complete",
+   "percent": 0
+  },
+  {
+   "id": 990525,
+   "title": "Rhythm Heaven Groove",
+   "platform": "Switch",
+   "playtime": "2h 10m",
+   "last_played": "2026-12-07",
+   "status": "partial",
+   "percent": 0
+  },
+  {
+   "id": 523003,
+   "title": "Cuphead",
+   "platform": "Switch",
+   "playtime": "10h 27m",
+   "last_played": "2026-12-05",
+   "status": "partial",
+   "percent": 0
+  },
+  {
+   "id": 952185,
+   "title": "Tomodachi Life: Living the Dream",
+   "platform": "Switch",
+   "playtime": "121h 36m",
+   "last_played": "2026-12-05",
+   "status": "complete",
+   "percent": 0
+  },
   {
    "id": 1025383,
    "title": "The Legend of Zelda: Ocarina of Time",
@@ -56,15 +110,6 @@
    "percent": 0
   },
   {
-   "id": 817353,
-   "title": "Mario Kart World",
-   "platform": "Switch 2",
-   "playtime": "34h 25m",
-   "last_played": "2026-11-28",
-   "status": "partial",
-   "percent": 0
-  },
-  {
    "id": 522745,
    "title": "Nintendo Entertainment System - Nintendo Switch Online",
    "platform": "Switch",
@@ -101,15 +146,6 @@
    "percent": 0
   },
   {
-   "id": 990525,
-   "title": "Rhythm Heaven Groove",
-   "platform": "Switch",
-   "playtime": "1h 7m",
-   "last_played": "2026-11-16",
-   "status": "partial",
-   "percent": 0
-  },
-  {
    "id": 864961,
    "title": "Pokémon Legends: Z-A",
    "platform": "Switch/Switch 2",
@@ -125,15 +161,6 @@
    "playtime": "49h 45m",
    "last_played": "2026-11-03",
    "status": "partial",
-   "percent": 0
-  },
-  {
-   "id": 952185,
-   "title": "Tomodachi Life: Living the Dream",
-   "platform": "Switch",
-   "playtime": "121h 25m",
-   "last_played": "2026-10-23",
-   "status": "complete",
    "percent": 0
   },
   {
@@ -506,15 +533,6 @@
    "percent": 0
   },
   {
-   "id": 524323,
-   "title": "The Legend of Zelda: Skyward Sword HD",
-   "platform": "Switch",
-   "playtime": "38h 42m",
-   "last_played": "2025-07-04",
-   "status": "complete",
-   "percent": 0
-  },
-  {
    "id": 711528,
    "title": "The Legend of Zelda: Echoes of Wisdom",
    "platform": "Switch",
@@ -540,15 +558,6 @@
    "last_played": "2025-07-01",
    "status": "complete",
    "percent": 100
-  },
-  {
-   "id": 522739,
-   "title": "New Super Mario Bros. U Deluxe",
-   "platform": "Switch",
-   "playtime": "19m",
-   "last_played": "2025-07-01",
-   "status": "partial",
-   "percent": 0
   },
   {
    "id": 522774,
