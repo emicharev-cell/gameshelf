@@ -1,12 +1,21 @@
 {
- "synced_at": "2026-12-10T10:36:21.139Z",
+ "synced_at": "2026-12-13T13:32:59.568Z",
  "games": [
+  {
+   "id": 851441,
+   "title": "Hollow Knight: Silksong",
+   "platform": "Switch/Switch 2",
+   "playtime": "60h 6m",
+   "last_played": "2026-12-12",
+   "status": "complete",
+   "percent": 0
+  },
   {
    "id": 522739,
    "title": "New Super Mario Bros. U Deluxe",
    "platform": "Switch",
-   "playtime": "3h 16m",
-   "last_played": "2026-12-09",
+   "playtime": "6h 48m",
+   "last_played": "2026-12-11",
    "status": "partial",
    "percent": 0
   },
@@ -170,15 +179,6 @@
    "playtime": "11h 46m",
    "last_played": "2026-09-29",
    "status": "partial",
-   "percent": 0
-  },
-  {
-   "id": 851441,
-   "title": "Hollow Knight: Silksong",
-   "platform": "Switch/Switch 2",
-   "playtime": "60h 6m",
-   "last_played": "2026-09-16",
-   "status": "complete",
    "percent": 0
   },
   {
