@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-13T13:32:59.570Z",
+ "updated_at": "2026-12-15T14:05:34.664Z",
  "games": [
   {
    "id": 1,
@@ -4851,9 +4851,9 @@
    "cover_url": "https://upload.wikimedia.org/wikipedia/en/0/05/Silksong.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
    "cover_local": "covers/164-hollow-knight-silksong.jpg",
    "exophase_id": "851441",
-   "last_played": "2026-12-12",
+   "last_played": "2026-12-14",
    "added_at": "2026-11-23 23:06:03",
-   "updated_at": "2026-12-13 13:32:59",
+   "updated_at": "2026-12-15 14:05:34",
    "release_eu": "2025-09-04",
    "in_exophase": true,
    "exophase_title": "Hollow Knight: Silksong"
