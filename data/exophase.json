@@ -1,21 +1,102 @@
 {
- "synced_at": "2026-12-15T14:05:34.663Z",
+ "synced_at": "2026-12-26T18:26:17.811Z",
  "games": [
   {
    "id": 851441,
    "title": "Hollow Knight: Silksong",
    "platform": "Switch/Switch 2",
-   "playtime": "60h 6m",
-   "last_played": "2026-12-14",
+   "playtime": "89h 55m",
+   "last_played": "2026-12-26",
    "status": "complete",
+   "percent": 0
+  },
+  {
+   "id": 522737,
+   "title": "Animal Crossing: New Horizons",
+   "platform": "Switch/Switch 2",
+   "playtime": "382h 25m",
+   "last_played": "2026-12-24",
+   "status": "complete",
+   "percent": 0
+  },
+  {
+   "id": 576115,
+   "title": "Blanc",
+   "platform": "Switch",
+   "playtime": "1m",
+   "last_played": "2026-12-23",
+   "status": "partial",
    "percent": 0
   },
   {
    "id": 522739,
    "title": "New Super Mario Bros. U Deluxe",
    "platform": "Switch",
-   "playtime": "6h 48m",
-   "last_played": "2026-12-11",
+   "playtime": "7h 13m",
+   "last_played": "2026-12-20",
+   "status": "partial",
+   "percent": 0
+  },
+  {
+   "id": 817351,
+   "title": "Nintendo GameCube – Nintendo Classics",
+   "platform": "Switch 2",
+   "playtime": "25h 28m",
+   "last_played": "2026-12-19",
+   "status": "partial",
+   "percent": 0
+  },
+  {
+   "id": 574486,
+   "title": "Game Boy Advance - Nintendo Switch Online",
+   "platform": "Switch",
+   "playtime": "67h 13m",
+   "last_played": "2026-12-19",
+   "status": "partial",
+   "percent": 0
+  },
+  {
+   "id": 522768,
+   "title": "Nintendo 64 – Nintendo Switch Online",
+   "platform": "Switch",
+   "playtime": "143h 51m",
+   "last_played": "2026-12-19",
+   "status": "partial",
+   "percent": 0
+  },
+  {
+   "id": 1025909,
+   "title": "Minecraft",
+   "platform": "Switch 2",
+   "playtime": "7m",
+   "last_played": "2026-12-19",
+   "status": "partial",
+   "percent": 0
+  },
+  {
+   "id": 537147,
+   "title": "Little Nightmares II",
+   "platform": "Switch",
+   "playtime": "4h 4m",
+   "last_played": "2026-12-19",
+   "status": "partial",
+   "percent": 0
+  },
+  {
+   "id": 937290,
+   "title": "Pokémon LeafGreen Version (Spanish Ver.)",
+   "platform": "Switch",
+   "playtime": "26h 55m",
+   "last_played": "2026-12-17",
+   "status": "partial",
+   "percent": 0
+  },
+  {
+   "id": 522756,
+   "title": "Super Nintendo Entertainment System - Nintendo Switch Online",
+   "platform": "Switch",
+   "playtime": "60h 7m",
+   "last_played": "2026-12-15",
    "status": "partial",
    "percent": 0
   },
@@ -74,42 +155,6 @@
    "percent": 0
   },
   {
-   "id": 522737,
-   "title": "Animal Crossing: New Horizons",
-   "platform": "Switch/Switch 2",
-   "playtime": "382h 16m",
-   "last_played": "2026-12-01",
-   "status": "complete",
-   "percent": 0
-  },
-  {
-   "id": 817351,
-   "title": "Nintendo GameCube – Nintendo Classics",
-   "platform": "Switch 2",
-   "playtime": "25h 25m",
-   "last_played": "2026-12-01",
-   "status": "partial",
-   "percent": 0
-  },
-  {
-   "id": 522756,
-   "title": "Super Nintendo Entertainment System - Nintendo Switch Online",
-   "platform": "Switch",
-   "playtime": "60h 6m",
-   "last_played": "2026-12-01",
-   "status": "partial",
-   "percent": 0
-  },
-  {
-   "id": 522768,
-   "title": "Nintendo 64 – Nintendo Switch Online",
-   "platform": "Switch",
-   "playtime": "143h 49m",
-   "last_played": "2026-12-01",
-   "status": "partial",
-   "percent": 0
-  },
-  {
    "id": 681932,
    "title": "Luigi’s Mansion 2 HD",
    "platform": "Switch",
@@ -132,15 +177,6 @@
    "title": "Game Boy - Nintendo Switch Online",
    "platform": "Switch",
    "playtime": "28h 27m",
-   "last_played": "2026-11-24",
-   "status": "partial",
-   "percent": 0
-  },
-  {
-   "id": 574486,
-   "title": "Game Boy Advance - Nintendo Switch Online",
-   "platform": "Switch",
-   "playtime": "67h 12m",
    "last_played": "2026-11-24",
    "status": "partial",
    "percent": 0
@@ -362,15 +398,6 @@
    "percent": 0
   },
   {
-   "id": 937290,
-   "title": "Pokémon LeafGreen Version (Spanish Ver.)",
-   "platform": "Switch",
-   "playtime": "26h 52m",
-   "last_played": "2026-03-25",
-   "status": "partial",
-   "percent": 0
-  },
-  {
    "id": 625749,
    "title": "Super Mario Bros. Wonder",
    "platform": "Switch/Switch 2",
@@ -494,15 +521,6 @@
    "playtime": "78h 58m",
    "last_played": "2025-09-17",
    "status": "complete",
-   "percent": 0
-  },
-  {
-   "id": 537147,
-   "title": "Little Nightmares II",
-   "platform": "Switch",
-   "playtime": "4h 4m",
-   "last_played": "2025-08-04",
-   "status": "partial",
    "percent": 0
   },
   {

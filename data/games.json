@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-15T14:05:34.664Z",
+ "updated_at": "2026-12-26T18:26:17.812Z",
  "games": [
   {
    "id": 1,
@@ -957,16 +957,16 @@
    "region": "PAL",
    "status": "jugando",
    "rating": null,
-   "hours": 6.8,
+   "hours": 7.2167,
    "hours_source": "exophase",
    "notes": null,
    "copies": 1,
    "cover_url": "https://assets.nintendo.eu/image/upload/f_auto,c_limit,w_992,q_auto:low/MNS/NOE/70010000006412/SQ_NSwitch_NewSuperMarioBrosUDeluxe",
    "cover_local": "covers/31-mwtu8utd.jpg",
    "exophase_id": "522739",
-   "last_played": "2026-12-11",
+   "last_played": "2026-12-20",
    "added_at": "2026-11-23 20:59:19",
-   "updated_at": "2026-12-13 13:32:59",
+   "updated_at": "2026-12-26 18:26:17",
    "in_exophase": true,
    "exophase_title": "New Super Mario Bros. U Deluxe",
    "release_eu": "2019-01-11",
@@ -4781,7 +4781,7 @@
    "region": null,
    "status": "completado",
    "rating": null,
-   "hours": 382.2667,
+   "hours": 382.4167,
    "hours_source": "exophase",
    "notes": null,
    "copies": 1,
@@ -4789,9 +4789,9 @@
    "cover_local": "covers/162-mwtu55ky.jpg",
    "cover_locked": true,
    "exophase_id": "522737",
-   "last_played": "2026-12-01",
+   "last_played": "2026-12-24",
    "added_at": "2026-11-23 21:42:08",
-   "updated_at": "2026-12-03 11:21:49",
+   "updated_at": "2026-12-26 18:26:17",
    "in_exophase": true,
    "exophase_title": "Animal Crossing: New Horizons",
    "release_eu": "2020-03-20"
@@ -4844,16 +4844,16 @@
    "region": null,
    "status": "completado",
    "rating": null,
-   "hours": 60.1,
+   "hours": 89.9167,
    "hours_source": "exophase",
    "notes": null,
    "copies": 1,
    "cover_url": "https://upload.wikimedia.org/wikipedia/en/0/05/Silksong.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
    "cover_local": "covers/164-hollow-knight-silksong.jpg",
    "exophase_id": "851441",
-   "last_played": "2026-12-14",
+   "last_played": "2026-12-26",
    "added_at": "2026-11-23 23:06:03",
-   "updated_at": "2026-12-15 14:05:34",
+   "updated_at": "2026-12-26 18:26:17",
    "release_eu": "2025-09-04",
    "in_exophase": true,
    "exophase_title": "Hollow Knight: Silksong"
@@ -4874,16 +4874,16 @@
    "region": null,
    "status": "jugando",
    "rating": null,
-   "hours": 26.8667,
+   "hours": 26.9167,
    "hours_source": "exophase",
    "notes": "Versión de Game Boy Advance (2004) jugada en Nintendo Switch.",
    "copies": 1,
    "cover_url": "https://assets.nintendo.eu/image/private/f_auto,c_limit,w_992,q_auto:low/ipvh9a1gz5udfevmquih",
    "cover_local": "covers/165-mwtvmizz.jpg",
    "exophase_id": "937290",
-   "last_played": "2026-03-25",
+   "last_played": "2026-12-17",
    "added_at": "2026-11-23 23:06:03",
-   "updated_at": "2026-11-23 23:08:04",
+   "updated_at": "2026-12-26 18:26:17",
    "release_eu": null,
    "exophase_titles": [
     "Pokémon LeafGreen Version (Spanish Ver.)"
@@ -4979,9 +4979,9 @@
    "cover_url": "https://upload.wikimedia.org/wikipedia/en/8/84/Little_Nightmares_II_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
    "cover_local": "covers/168-little-nightmares-2.jpg",
    "exophase_id": "537147",
-   "last_played": "2025-08-04",
+   "last_played": "2026-12-19",
    "added_at": "2026-11-23 23:06:03",
-   "updated_at": "2026-11-23 23:06:06",
+   "updated_at": "2026-12-26 18:26:17",
    "release_eu": "2021-02-11",
    "in_exophase": true,
    "exophase_title": "Little Nightmares II"
@@ -5328,8 +5328,8 @@
     "NINTENDO 64 Nintendo Switch Online",
     "Nintendo 64 – Nintendo Switch Online: MATURE 17+"
    ],
-   "hours": 144,
-   "last_played": "2026-12-01",
+   "hours": 144.0333,
+   "last_played": "2026-12-19",
    "games": [
     {
      "title": "Super Mario 64",
@@ -5404,8 +5404,8 @@
     "Game Boy Advance - Nintendo Switch Online",
     "ゲームボーイアドバンス Nintendo Switch Online"
    ],
-   "hours": 67.3,
-   "last_played": "2026-11-24",
+   "hours": 67.3167,
+   "last_played": "2026-12-19",
    "games": [
     {
      "title": "Mario & Luigi: Superstar Saga",
@@ -5488,8 +5488,8 @@
     "Super Nintendo Entertainment System - Nintendo Switch Online",
     "スーパーファミコン Nintendo Switch Online"
    ],
-   "hours": 60.2,
-   "last_played": "2026-12-01",
+   "hours": 60.2167,
+   "last_played": "2026-12-15",
    "games": [
     {
      "title": "Super Mario All Stars",
@@ -5603,8 +5603,8 @@
    "exophase_titles": [
     "Nintendo GameCube – Nintendo Classics"
    ],
-   "hours": 25.4167,
-   "last_played": "2026-12-01",
+   "hours": 25.4667,
+   "last_played": "2026-12-19",
    "games": [
     {
      "title": "The Legend of Zelda: The Wind Waker",
