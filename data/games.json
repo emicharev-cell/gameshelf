@@ -4831,7 +4831,7 @@
    "id": 164,
    "title": "Hollow Knight: Silksong",
    "alt_title": "Hollow Knight: Silksong",
-   "platform": "Nintendo Switch",
+   "platform": "Nintendo Switch 2",
    "year": 2025,
    "genres": [
     "Metroidvania",
@@ -4840,7 +4840,7 @@
    "developer": "Team Cherry",
    "publisher": "Team Cherry",
    "format": "digital",
-   "edition": null,
+   "edition": "Nintendo Switch 2 Edition",
    "region": null,
    "status": "completado",
    "rating": null,
@@ -4848,15 +4848,16 @@
    "hours_source": "exophase",
    "notes": null,
    "copies": 1,
-   "cover_url": "https://upload.wikimedia.org/wikipedia/en/0/05/Silksong.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-   "cover_local": "covers/164-hollow-knight-silksong.jpg",
+   "cover_url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/hollowknightsilksongns2e/1x1_HollowKnightSilksongNS2E_image500w.jpg",
+   "cover_local": "covers/164-hollow-knight-silksong-switch2.jpg",
    "exophase_id": "851441",
    "last_played": "2026-12-28",
    "added_at": "2026-11-23 23:06:03",
-   "updated_at": "2026-12-29 18:22:16",
+   "updated_at": "2026-12-29 18:51:42",
    "release_eu": "2025-09-04",
    "in_exophase": true,
-   "exophase_title": "Hollow Knight: Silksong"
+   "exophase_title": "Hollow Knight: Silksong",
+   "cover_locked": true
   },
   {
    "id": 165,
