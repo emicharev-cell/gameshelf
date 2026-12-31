@@ -1,9 +1,9 @@
 // GameShelf — frontend (vanilla JS, sin build).
-import { esc, toast, fileToDataUrl, debounce } from './lib.js?v=202612041712';
-import { api, load, claimFromHash, saveCreds, clearCreds, getCreds, hasCreds, editorLink, publicUrl, exportJSON, setSaveListener, checkWrite, REPO } from './backend.js?v=202612041712';
-import { PLAT, platStyle, coverSrc, fallbackCover, wireCovers } from './platforms.js?v=202612041712';
-import { renderAmiibo } from './amiibo.js?v=202612041712';
-import { parseHours } from './util.js?v=202612041712';
+import { esc, toast, fileToDataUrl, debounce } from './lib.js?v=202612312012';
+import { api, load, claimFromHash, saveCreds, clearCreds, getCreds, hasCreds, editorLink, publicUrl, exportJSON, setSaveListener, checkWrite, REPO } from './backend.js?v=202612312012';
+import { PLAT, platStyle, coverSrc, fallbackCover, wireCovers } from './platforms.js?v=202612312012';
+import { renderAmiibo } from './amiibo.js?v=202612312012';
+import { parseHours } from './util.js?v=202612312012';
 
 // ---------------------------------------------------------------- Estado
 const STATUS = {
@@ -18,7 +18,7 @@ const YEAR = new Date().getFullYear();
 
 const SORTS = {
   title: { label: 'Título (A–Z)', dir: 1, cmp: (a, b) => a.title.localeCompare(b.title, 'es', { sensitivity: 'base' }) },
-  year: { label: 'Fecha de lanzamiento (Europa)', dir: -1, cmp: (a, b) => relKey(a).localeCompare(relKey(b)) },
+  year: { label: 'Fecha de lanzamiento (España)', dir: -1, cmp: (a, b) => relKey(a).localeCompare(relKey(b)) },
   hours: { label: 'Horas jugadas', dir: -1, cmp: (a, b) => (a.hours || 0) - (b.hours || 0) },
   platform: { label: 'Plataforma (agrupado)', dir: 1, group: g => g.platform, cmp: (a, b) => platAge(a.platform) - platAge(b.platform) || a.platform.localeCompare(b.platform) || (b.hours || 0) - (a.hours || 0) || a.title.localeCompare(b.title) },
   status: { label: 'Estado de progreso', dir: 1, group: g => STATUS[g.status].label, cmp: (a, b) => STATUS[a.status].order - STATUS[b.status].order },
@@ -623,7 +623,7 @@ function openDetail(g) {
         <div class="genres">${(g.genres || []).map(x => `<span class="genre">${esc(x)}</span>`).join('')}</div>
         <div class="meta-grid">
           <div><span>Plataforma</span><b>${esc(g.platform)}</b></div>
-          <div><span>Lanzamiento (Europa)</span><b>${fmtDate(g, true)}</b></div>
+          <div><span>Lanzamiento (España)</span><b>${fmtDate(g, true)}</b></div>
           <div><span>Desarrolladora</span><b>${esc(g.developer || '—')}</b></div>
           <div><span>Editora</span><b>${esc(g.publisher || '—')}</b></div>
           <div><span>Formato</span><b>${FORMAT[g.format]}${g.edition ? ' · ' + esc(g.edition) : ''}</b></div>
@@ -711,7 +711,7 @@ function formHTML(g = {}) {
   return `<div class="form">
     <label class="full">Título<input type="text" name="title" value="${esc(g.title || '')}" required></label>
     <label>Plataforma<input type="text" name="platform" list="platList" value="${esc(g.platform || '')}"><datalist id="platList">${plats.map(p => `<option value="${esc(p)}">`).join('')}</datalist></label>
-    <label>Lanzamiento (Europa)<input type="date" name="release_eu" value="${g.release_eu || ''}"></label>
+    <label>Lanzamiento (España)<input type="date" name="release_eu" value="${g.release_eu || ''}"></label>
     <label>Desarrolladora<input type="text" name="developer" value="${esc(g.developer || '')}"></label>
     <label>Editora<input type="text" name="publisher" value="${esc(g.publisher || '')}"></label>
     <label class="full">Géneros (separados por comas)<input type="text" name="genres" value="${esc((g.genres || []).join(', '))}"></label>

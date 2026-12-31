@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-29T18:22:16.470Z",
+ "updated_at": "2026-12-31T20:11:59.732Z",
  "games": [
   {
    "id": 1,
@@ -185,10 +185,12 @@
    "exophase_id": "971711",
    "last_played": "2026-06-26",
    "added_at": "2026-11-23 20:59:19",
-   "updated_at": "2026-11-23 22:25:41",
+   "updated_at": "2026-12-31 20:11:59",
    "in_exophase": true,
    "exophase_title": "Yoshi and the Mysterious Book",
-   "cover_locked": true
+   "cover_locked": true,
+   "release_eu": "2026-05-21",
+   "release_eu_manual": true
   },
   {
    "id": 7,
@@ -436,11 +438,12 @@
    "exophase_id": "592580",
    "last_played": "2026-09-15",
    "added_at": "2026-11-23 20:59:19",
-   "updated_at": "2026-11-23 22:23:56",
+   "updated_at": "2026-12-31 20:11:59",
    "in_exophase": true,
    "exophase_title": "The Legend of Zelda: Tears of the Kingdom",
-   "release_eu": "2023-05-23",
-   "cover_locked": true
+   "release_eu": "2023-05-12",
+   "cover_locked": true,
+   "release_eu_manual": true
   },
   {
    "id": 15,
@@ -820,7 +823,7 @@
    "title": "Mario + Rabbids Kingdom Battle",
    "alt_title": "Mario + Rabbids Kingdom Battle",
    "platform": "Nintendo Switch",
-   "year": 2018,
+   "year": 2017,
    "genres": [
     "Estrategia por turnos"
    ],
@@ -840,11 +843,12 @@
    "exophase_id": "522888",
    "last_played": "2025-04-15",
    "added_at": "2026-11-23 20:59:19",
-   "updated_at": "2026-11-23 22:45:59",
+   "updated_at": "2026-12-31 20:11:59",
    "in_exophase": true,
    "exophase_title": "Mario + Rabbids Kingdom Battle",
-   "release_eu": "2018-01-18",
-   "cover_locked": true
+   "release_eu": "2017-08-29",
+   "cover_locked": true,
+   "release_eu_manual": true
   },
   {
    "id": 28,
@@ -934,12 +938,13 @@
    "exophase_id": "574407",
    "last_played": "2025-07-04",
    "added_at": "2026-11-23 20:59:19",
-   "updated_at": "2026-11-23 22:43:11",
+   "updated_at": "2026-12-31 20:11:59",
    "in_exophase": true,
    "exophase_title": "Metroid Prime Remastered",
    "gametdb_id": "A3SDA",
-   "release_eu": "2023-02-08",
-   "cover_locked": true
+   "release_eu": "2023-02-09",
+   "cover_locked": true,
+   "release_eu_manual": true
   },
   {
    "id": 31,
@@ -1123,7 +1128,7 @@
    "exophase_id": "602941+602940",
    "last_played": "2024-12-07",
    "added_at": "2026-11-23 20:59:19",
-   "updated_at": "2026-11-23 22:38:21",
+   "updated_at": "2026-12-31 20:11:59",
    "exophase_titles": [
     "Pikmin 1",
     "Pikmin 2"
@@ -1131,8 +1136,9 @@
    "in_exophase": true,
    "exophase_title": "Pikmin 1 + Pikmin 2",
    "gametdb_id": "BAMEA",
-   "release_eu": "2023-09-22",
-   "cover_locked": true
+   "release_eu": "2023-06-21",
+   "cover_locked": true,
+   "release_eu_manual": true
   },
   {
    "id": 37,
@@ -1412,10 +1418,12 @@
    "exophase_id": "990525",
    "last_played": "2026-12-07",
    "added_at": "2026-11-23 20:59:19",
-   "updated_at": "2026-12-10 10:36:21",
+   "updated_at": "2026-12-31 20:11:59",
    "in_exophase": true,
    "exophase_title": "Rhythm Heaven Groove",
-   "cover_locked": true
+   "cover_locked": true,
+   "release_eu": "2026-07-02",
+   "release_eu_manual": true
   },
   {
    "id": 46,
@@ -1633,11 +1641,12 @@
    "exophase_id": "522751",
    "last_played": "2025-07-01",
    "added_at": "2026-11-23 20:59:19",
-   "updated_at": "2026-11-23 23:18:30",
+   "updated_at": "2026-12-31 20:11:59",
    "in_exophase": true,
    "exophase_title": "Super Mario Odyssey",
-   "release_eu": "2017-11-28",
-   "cover_locked": true
+   "release_eu": "2017-10-27",
+   "cover_locked": true,
+   "release_eu_manual": true
   },
   {
    "id": 53,
@@ -1878,7 +1887,7 @@
    "title": "Super Pokémon Rumble",
    "alt_title": "Super Pokémon Rumble",
    "platform": "Nintendo 3DS",
-   "year": 2012,
+   "year": 2011,
    "genres": [
     "Acción"
    ],
@@ -1898,8 +1907,9 @@
    "exophase_id": null,
    "last_played": "2026-11-24",
    "added_at": "2026-11-23 20:59:19",
-   "updated_at": "2026-11-24 11:53:34",
-   "release_eu": "2012-11-29"
+   "updated_at": "2026-12-31 20:11:59",
+   "release_eu": "2011-12-02",
+   "release_eu_manual": true
   },
   {
    "id": 62,
@@ -2041,8 +2051,9 @@
    "exophase_id": null,
    "last_played": "2026-11-24",
    "added_at": "2026-11-23 20:59:19",
-   "updated_at": "2026-11-24 11:46:29",
-   "release_eu": "2015-10-12"
+   "updated_at": "2026-12-31 20:11:59",
+   "release_eu": "2015-10-02",
+   "release_eu_manual": true
   },
   {
    "id": 67,
@@ -2135,7 +2146,7 @@
    "title": "Nintendogs + Cats: Golden Retriever y nuevos amigos",
    "alt_title": "Nintendogs + Cats",
    "platform": "Nintendo 3DS",
-   "year": 2013,
+   "year": 2011,
    "genres": [
     "Simulación de mascotas"
    ],
@@ -2155,9 +2166,10 @@
    "exophase_id": null,
    "last_played": "2026-11-24",
    "added_at": "2026-11-23 20:59:19",
-   "updated_at": "2026-11-24 11:54:46",
+   "updated_at": "2026-12-31 20:11:59",
    "gametdb_id": "ADAP",
-   "release_eu": "2013-12-19"
+   "release_eu": "2011-03-25",
+   "release_eu_manual": true
   },
   {
    "id": 71,
@@ -2193,7 +2205,7 @@
    "title": "Pilotwings Resort",
    "alt_title": "Pilotwings Resort",
    "platform": "Nintendo 3DS",
-   "year": 2012,
+   "year": 2011,
    "genres": [
     "Simulación de vuelo"
    ],
@@ -2213,8 +2225,9 @@
    "exophase_id": null,
    "last_played": "2026-11-24",
    "added_at": "2026-11-23 20:59:19",
-   "updated_at": "2026-11-24 11:47:25",
-   "release_eu": "2012-11-22"
+   "updated_at": "2026-12-31 20:11:59",
+   "release_eu": "2011-03-25",
+   "release_eu_manual": true
   },
   {
    "id": 73,
@@ -2300,8 +2313,9 @@
    "exophase_id": null,
    "last_played": "2026-11-24",
    "added_at": "2026-11-23 20:59:19",
-   "updated_at": "2026-11-24 11:54:11",
-   "release_eu": "2011-05-20"
+   "updated_at": "2026-12-31 20:11:59",
+   "release_eu": "2011-05-11",
+   "release_eu_manual": true
   },
   {
    "id": 76,
@@ -2452,7 +2466,7 @@
    "title": "Super Mario 3D Land",
    "alt_title": "Super Mario 3D Land",
    "platform": "Nintendo 3DS",
-   "year": 2012,
+   "year": 2011,
    "genres": [
     "Plataformas 3D"
    ],
@@ -2472,8 +2486,9 @@
    "exophase_id": null,
    "last_played": "2026-11-24",
    "added_at": "2026-11-23 20:59:19",
-   "updated_at": "2026-11-24 11:41:21",
-   "release_eu": "2012-10-04"
+   "updated_at": "2026-12-31 20:11:59",
+   "release_eu": "2011-11-18",
+   "release_eu_manual": true
   },
   {
    "id": 82,
@@ -2556,8 +2571,9 @@
    "exophase_id": null,
    "last_played": "2026-11-24",
    "added_at": "2026-11-23 20:59:19",
-   "updated_at": "2026-11-24 11:42:15",
-   "release_eu": "2012-10-18"
+   "updated_at": "2026-12-31 20:11:59",
+   "release_eu": "2012-05-25",
+   "release_eu_manual": true
   },
   {
    "id": 85,
@@ -2641,9 +2657,10 @@
    "exophase_id": null,
    "last_played": "2026-11-24",
    "added_at": "2026-11-23 20:59:19",
-   "updated_at": "2026-11-24 11:43:44",
+   "updated_at": "2026-12-31 20:11:59",
    "gametdb_id": "A3RP",
-   "release_eu": "2019-02-06"
+   "release_eu": "2019-01-25",
+   "release_eu_manual": true
   },
   {
    "id": 88,
@@ -2757,8 +2774,9 @@
    "exophase_id": null,
    "last_played": "2026-11-24",
    "added_at": "2026-11-23 20:59:19",
-   "updated_at": "2026-11-24 11:43:01",
-   "release_eu": "2013-03-28"
+   "updated_at": "2026-12-31 20:11:59",
+   "release_eu": "2013-03-27",
+   "release_eu_manual": true
   },
   {
    "id": 92,
@@ -2842,8 +2860,9 @@
    "exophase_id": null,
    "last_played": "2026-11-24",
    "added_at": "2026-11-23 20:59:19",
-   "updated_at": "2026-11-24 11:44:09",
-   "release_eu": "2011-06-07"
+   "updated_at": "2026-12-31 20:11:59",
+   "release_eu": "2011-06-17",
+   "release_eu_manual": true
   },
   {
    "id": 95,
@@ -2899,8 +2918,9 @@
    "exophase_id": null,
    "last_played": "2026-11-24",
    "added_at": "2026-11-23 20:59:19",
-   "updated_at": "2026-11-24 11:45:18",
-   "release_eu": "2015-12-03"
+   "updated_at": "2026-12-31 20:11:59",
+   "release_eu": "2015-10-23",
+   "release_eu_manual": true
   },
   {
    "id": 97,
@@ -3125,8 +3145,9 @@
    "exophase_id": null,
    "last_played": null,
    "added_at": "2026-11-23 20:59:19",
-   "updated_at": "2026-11-24 12:00:43",
-   "release_eu": "2005-11-24"
+   "updated_at": "2026-12-31 20:11:59",
+   "release_eu": "2005-11-25",
+   "release_eu_manual": true
   },
   {
    "id": 105,
@@ -3153,8 +3174,9 @@
    "exophase_id": null,
    "last_played": null,
    "added_at": "2026-11-23 20:59:19",
-   "updated_at": "2026-11-24 12:01:07",
-   "release_eu": "2005-03-11"
+   "updated_at": "2026-12-31 20:11:59",
+   "release_eu": "2005-03-12",
+   "release_eu_manual": true
   },
   {
    "id": 106,
@@ -3238,9 +3260,10 @@
    "exophase_id": null,
    "last_played": "2026-11-24",
    "added_at": "2026-11-23 20:59:19",
-   "updated_at": "2026-11-24 11:59:48",
+   "updated_at": "2026-12-31 20:11:59",
    "gametdb_id": "IRES",
-   "release_eu": "2012-10-12"
+   "release_eu": "2012-10-11",
+   "release_eu_manual": true
   },
   {
    "id": 109,
@@ -3267,9 +3290,10 @@
    "exophase_id": null,
    "last_played": null,
    "added_at": "2026-11-23 20:59:19",
-   "updated_at": "2026-11-23 20:59:19",
+   "updated_at": "2026-12-31 20:11:59",
    "gametdb_id": "IRDS",
-   "release_eu": "2012-10-12"
+   "release_eu": "2012-10-11",
+   "release_eu_manual": true
   },
   {
    "id": 110,
@@ -3834,7 +3858,7 @@
    "title": "PokéPark 2: Wonders Beyond",
    "alt_title": "PokéPark 2: Wonders Beyond",
    "platform": "Wii",
-   "year": 2011,
+   "year": 2012,
    "genres": [
     "Acción",
     "Aventura"
@@ -3855,8 +3879,9 @@
    "exophase_id": null,
    "last_played": null,
    "added_at": "2026-11-23 20:59:19",
-   "updated_at": "2026-11-24 15:43:05",
-   "release_eu": "2011-03-01"
+   "updated_at": "2026-12-31 20:11:59",
+   "release_eu": "2012-03-23",
+   "release_eu_manual": true
   },
   {
    "id": 130,
@@ -3997,8 +4022,9 @@
    "exophase_id": null,
    "last_played": "2026-11-24",
    "added_at": "2026-11-23 20:59:19",
-   "updated_at": "2026-11-24 15:32:25",
-   "release_eu": "2006-12-08"
+   "updated_at": "2026-12-31 20:11:59",
+   "release_eu": "2006-12-09",
+   "release_eu_manual": true
   },
   {
    "id": 135,
@@ -4884,14 +4910,15 @@
    "exophase_id": "937290",
    "last_played": "2026-12-17",
    "added_at": "2026-11-23 23:06:03",
-   "updated_at": "2026-12-26 18:26:17",
-   "release_eu": null,
+   "updated_at": "2026-12-31 20:11:59",
+   "release_eu": "2026-02-27",
    "exophase_titles": [
     "Pokémon LeafGreen Version (Spanish Ver.)"
    ],
    "in_exophase": true,
    "exophase_title": "Pokémon LeafGreen Version (Spanish Ver.)",
-   "cover_locked": true
+   "cover_locked": true,
+   "release_eu_manual": true
   },
   {
    "id": 166,
