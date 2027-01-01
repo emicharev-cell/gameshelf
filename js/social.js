@@ -1,13 +1,13 @@
 // Interfaz de la v2: crear tu estantería, buscador de juegos, Exophase, amigos, compartir, copia y ayuda.
-import { esc, toast, debounce, fileToDataUrl } from './lib.js?v=202701011255';
-import { platStyle, coverSrc, wireCovers } from './platforms.js?v=202701011255';
-import { normTitle } from './util.js?v=202701011255';
-import { loadList, loadOthers } from './gamelist.js?v=202701011255';
-import { parseExoLink, resolveExo } from './exophase.js?v=202701011255';
+import { esc, toast, debounce, fileToDataUrl } from './lib.js?v=202701011301';
+import { PLAT, platStyle, coverSrc, wireCovers } from './platforms.js?v=202701011301';
+import { normTitle } from './util.js?v=202701011301';
+import { loadList, loadOthers } from './gamelist.js?v=202701011301';
+import { parseExoLink, resolveExo } from './exophase.js?v=202701011301';
 import {
   api, info, HOST, REPO, publicUrl, createProfile, setProfile, getFriends, setFriends, fetchPublished, fetchHost, readCode, myCatalog,
   shareCode, backupFile, readBackup, exoIds, syncExophase, importExo, fillCovers,
-} from './backend.js?v=202701011255';
+} from './backend.js?v=202701011301';
 
 let ui; // { openModal, closeModal, refresh, openGameForm, openImport, openDetail, fmtH, statuses, formats, qrDataUrl }
 const $ = s => document.querySelector(s);
@@ -112,11 +112,13 @@ function openStart() {
 // ---------------------------------------------------------------- Buscador para añadir juegos
 // Solo se pide el nombre: consola, fecha, carátula, estudio y géneros salen de las listas de la web.
 const SA_HINT = '<p class="empty">Escribe el nombre, en español o en inglés, y pulsa ＋. Todo lo demás se rellena solo.</p>';
+let lastPlat = ''; // se recuerda mientras la web esté abierta, para añadir varios de la misma consola
 export async function openSearchAdd() {
   const body = ui.openModal(`<h2>🔎 Añadir juegos</h2>
-    <div class="search-add"><input type="text" id="saQ" placeholder="Escribe el nombre de un juego…" autocomplete="off"></div>
+    <div class="search-add"><input type="text" id="saQ" placeholder="Escribe el nombre de un juego…" autocomplete="off">
+      <select id="saPlat" aria-label="Filtrar por consola"><option value="">Todas las consolas</option>${Object.keys(PLAT).filter(p => p !== 'Virtual Boy').map(p => `<option ${p === lastPlat ? 'selected' : ''}>${esc(p)}</option>`).join('')}</select></div>
     <div id="saRes" class="sa-res">${SA_HINT}</div>`, { wide: true });
-  const q = body.querySelector('#saQ'), res = body.querySelector('#saRes');
+  const q = body.querySelector('#saQ'), plat = body.querySelector('#saPlat'), res = body.querySelector('#saRes');
   let nin = null, oth = null, turn = 0, shown = [];
   q.focus();
   const ready = Promise.all([loadList().then(l => { nin = l; }, () => {}), loadOthers().then(l => { oth = l; }, () => {})]);
@@ -131,9 +133,9 @@ export async function openSearchAdd() {
     return `<div class="sa-card"><div class="cover" data-c="${i}">${cover({ ...g, platform: v0.platform })}</div><div class="sa-t">${one ? pill(v0.platform) : ''}<b>${esc(g.title)}</b><small>${one && v0.date ? fdate(v0.date) : Math.min(...g.versions.map(v => v.year || 9999)) % 9999 || ''}</small></div><div class="sa-btns">${g.versions.map(btn).join('')}</div></div>`;
   };
   function find(text) {
-    const a = (nin?.search(text, '', 30) || []).map(g => ({ ...g, versions: [{ platform: g.platform, date: g.date, year: g.date ? +g.date.slice(0, 4) : null }] }));
+    const a = (nin?.search(text, plat.value, 30) || []).map(g => ({ ...g, versions: [{ platform: g.platform, date: g.date, year: g.date ? +g.date.slice(0, 4) : null }] }));
     const seen = new Set(a.flatMap(g => [g.title, g.alt].filter(Boolean).map(t => key(t, g.platform))));
-    const b = (oth?.search(text, '', 24) || []).map(g => ({ ...g, versions: g.versions.filter(v => !seen.has(key(g.title, v.platform)) && !(g.alt && seen.has(key(g.alt, v.platform)))) })).filter(g => g.versions.length);
+    const b = (oth?.search(text, plat.value, 24) || []).map(g => ({ ...g, versions: g.versions.filter(v => (!plat.value || v.platform === plat.value) && !seen.has(key(g.title, v.platform)) && !(g.alt && seen.has(key(g.alt, v.platform)))) })).filter(g => g.versions.length);
     return [...a, ...b].sort((x, y) => y.score - x.score).slice(0, 40);
   }
   async function add(g, platform, b, label) {
@@ -163,12 +165,13 @@ export async function openSearchAdd() {
   };
   let coverTimer = 0;
   const paint = text => {
-    res.innerHTML = `${shown.length ? `<div class="sa-grid">${shown.map(card).join('')}</div>` : `<p class="empty">No encuentro «${esc(text)}». Prueba con menos palabras o con el nombre en inglés.<br><button class="linkbtn" id="saManual">Si es un juego muy raro, puedes añadirlo a mano</button></p>`}`;
+    res.innerHTML = `${shown.length ? `<div class="sa-grid">${shown.map(card).join('')}</div>` : `<p class="empty">No encuentro «${esc(text)}»${plat.value ? ` en ${esc(plat.value)}. Prueba en todas las consolas,` : '. Prueba'} con menos palabras o con el nombre en inglés.<br><button class="linkbtn" id="saManual">Si es un juego muy raro, puedes añadirlo a mano</button></p>`}`;
     wireCovers(res);
     res.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { const g = shown[+b.dataset.i], v = g.versions[+b.dataset.j]; add(g, v.platform, b, g.versions.length === 1 ? 'Añadido' : platStyle(v.platform).short); });
-    res.querySelector('#saManual')?.addEventListener('click', () => ui.openGameForm({ title: text }));
+    res.querySelector('#saManual')?.addEventListener('click', () => ui.openGameForm({ title: text, platform: plat.value }));
   };
   q.oninput = debounce(run, 180);
+  plat.onchange = () => { lastPlat = plat.value; run(); };
 }
 
 // ---------------------------------------------------------------- Exophase

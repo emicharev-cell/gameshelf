@@ -1,5 +1,5 @@
 // Lista de juegos de Nintendo España (data/gamelist.json, la crea tools/build-gamelist.mjs). Se descarga solo cuando hace falta.
-import { normTitle } from './util.js?v=202701011255';
+import { normTitle } from './util.js?v=202701011301';
 
 let loading = null;
 export function loadList(url = 'data/gamelist.json') {
@@ -96,6 +96,7 @@ function scoreTitle(t, nq, words) {
   if (t === nq) s = 100;
   else if (t.startsWith(nq)) s = 80;
   else if ((' ' + t).includes(' ' + nq)) s = 65;
+  else if (nq.length >= 5 && t.replace(/ /g, '').startsWith(nq.replace(/ /g, ''))) s = 78; // «little big planet» = «LittleBigPlanet»
   else { const tw = t.split(' '); if (words.every(w => tw.some(x => x.startsWith(w)))) s = 50; }
   return s && s - Math.min(15, (t.length - nq.length) * 0.25);
 }
