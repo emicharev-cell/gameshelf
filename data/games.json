@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2027-01-01T13:00:02.188Z",
+ "updated_at": "2027-01-01T13:00:14.795Z",
  "games": [
   {
    "id": 1,
@@ -5453,6 +5453,32 @@
    "updated_at": "2027-01-01 13:00:02",
    "release_eu": "2010-11-12",
    "alt_title": "Invizimals: Shadow Zone",
+   "cover_locked": false
+  },
+  {
+   "id": 184,
+   "title": "Sonic Rivals",
+   "platform": "PSP",
+   "year": 2006,
+   "genres": [
+    "Carreras"
+   ],
+   "developer": "Backbone Entertainment",
+   "publisher": "Sega",
+   "format": "fisico",
+   "edition": null,
+   "region": null,
+   "status": "pendiente",
+   "rating": null,
+   "hours": 0,
+   "hours_source": "manual",
+   "notes": null,
+   "cover_url": "https://upload.wikimedia.org/wikipedia/en/9/96/Sonic_Rivals.jpg",
+   "cover_local": "covers/184-myd032s1.jpg",
+   "exophase_id": null,
+   "last_played": null,
+   "added_at": "2027-01-01 13:00:13",
+   "updated_at": "2027-01-01 13:00:14",
    "cover_locked": false
   }
  ],
