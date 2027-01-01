@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2027-01-01T12:12:07.541Z",
+ "updated_at": "2027-01-01T12:59:38.984Z",
  "games": [
   {
    "id": 1,
@@ -5400,6 +5400,32 @@
    "updated_at": "2027-01-01 13:00:00",
    "cover_locked": true,
    "release_eu": "2012-10-31"
+  },
+  {
+   "id": 182,
+   "title": "Invizimals",
+   "platform": "PSP",
+   "year": 2009,
+   "genres": [
+    "Simulación"
+   ],
+   "developer": "Novarama",
+   "publisher": "Sony Interactive Entertainment",
+   "format": "fisico",
+   "edition": null,
+   "region": null,
+   "status": "pendiente",
+   "rating": null,
+   "hours": 0,
+   "hours_source": "manual",
+   "notes": null,
+   "cover_url": "https://upload.wikimedia.org/wikipedia/en/d/dc/Invizimals.jpg",
+   "cover_local": "covers/182-myd028le.jpg",
+   "exophase_id": null,
+   "last_played": null,
+   "added_at": "2027-01-01 12:59:34",
+   "updated_at": "2027-01-01 12:59:35",
+   "cover_locked": false
   }
  ],
  "retro": [
