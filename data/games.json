@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2027-01-01T13:01:16.341Z",
+ "updated_at": "2027-01-01T13:01:42.394Z",
  "games": [
   {
    "id": 1,
@@ -5507,6 +5507,33 @@
    "updated_at": "2027-01-01 13:01:16",
    "release_eu": "2011-11-04",
    "alt_title": "Invizimals: The Lost Tribes",
+   "cover_locked": false
+  },
+  {
+   "id": 186,
+   "title": "LittleBigPlanet",
+   "platform": "PSP",
+   "year": 2009,
+   "genres": [
+    "Puzles",
+    "Plataformas"
+   ],
+   "developer": "Guerrilla Cambridge",
+   "publisher": "Sony Interactive Entertainment",
+   "format": "fisico",
+   "edition": null,
+   "region": null,
+   "status": "pendiente",
+   "rating": null,
+   "hours": 0,
+   "hours_source": "manual",
+   "notes": null,
+   "cover_url": "https://upload.wikimedia.org/wikipedia/en/b/b6/Littlebigplanet-psp-box.jpg",
+   "cover_local": "covers/186-myd04yd7.jpg",
+   "exophase_id": null,
+   "last_played": null,
+   "added_at": "2027-01-01 13:01:40",
+   "updated_at": "2027-01-01 13:01:42",
    "cover_locked": false
   }
  ],
