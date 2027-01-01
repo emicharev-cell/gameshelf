@@ -1,4 +1,4 @@
-import { esc } from './lib.js?v=202701011218';
+import { esc } from './lib.js?v=202701011255';
 
 // Color de marca, abreviatura, color de lomo y altura relativa de la caja (las de 3DS/DS son más bajas).
 export const PLAT = {
@@ -21,7 +21,7 @@ export const PLAT = {
   'PlayStation': { c: '#5b5b5b', short: 'PS1', spine: '#1a1a1a', h: 215 },
   'PS Vita': { c: '#1e40af', short: 'Vita', h: 185 },
   'PSP': { c: '#222', short: 'PSP', h: 210 },
-  'Xbox Series X|S': { c: '#107c10', short: 'Xbox', h: 255 },
+  'Xbox Series X|S': { c: '#107c10', short: 'Series X', h: 255 },
   'Xbox One': { c: '#0e7a0d', short: 'XB1', h: 255 },
   'Xbox 360': { c: '#5dc21e', short: '360', t: '#0b2b05', h: 255 },
   'Xbox': { c: '#1a6b1a', short: 'Xbox', h: 268 },

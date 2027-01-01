@@ -2,7 +2,7 @@
 // La API de Wikipedia admite CORS con origin=*, así que no hace falta servidor ni clave.
 // Mejoras: 1) primero la página exacta del título, 2) bonificación si la página es de la misma consola,
 // 3) se ignoran desambiguaciones entre paréntesis al comparar títulos ("Tetris (Game Boy video game)").
-import { normalizePlatform, similarity } from './util.js?v=202701011218';
+import { normalizePlatform, similarity } from './util.js?v=202701011255';
 
 const PLATFORM_WORDS = {
   'Nintendo 64': /nintendo 64|n64/i, 'Game Boy Advance': /game boy advance|gba/i, 'Game Boy': /game boy(?! advance)/i,
@@ -21,7 +21,7 @@ function toResults(pages, title, platform, lang, exactBonus = 0) {
   const words = PLATFORM_WORDS[normalizePlatform(platform)];
   const out = [];
   for (const p of pages) {
-    const img = p.original?.source || p.thumbnail?.source;
+    const img = (p.original?.source || p.thumbnail?.source)?.replace(/\?.*$/, '');
     if (!img || /\.svg/i.test(img) || /logo/i.test(img)) continue;
     const paren = (p.title.match(/\(([^)]*)\)\s*$/) || [])[1] || '';
     const base = p.title.replace(/\s*\([^)]*\)\s*$/, '');

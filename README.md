@@ -69,12 +69,12 @@ Abre http://localhost:8000. El modo editor guarda igualmente en el repositorio d
 Quien abre la web puede crear su propia estantería con solo poner su nombre. No hay cuentas ni servidor.
 
 - **Dónde se guarda:** en su navegador (IndexedDB). Puede descargar una copia y recuperarla en otro dispositivo.
-- **Añadir juegos:** buscador sobre `data/gamelist.json` (lista de Nintendo España) y Wikipedia para otras consolas.
+- **Añadir juegos:** solo se escribe el nombre. Consola, fecha, carátula, estudio y géneros salen de `data/gamelist.json` (Nintendo España) y `data/gamelist2.json` (PlayStation, Xbox, PC, SEGA y clásicos; Wikidata y Wikipedia). Los juegos que falten se apuntan en `tools/extra-games.json`.
 - **Exophase:** pega el enlace de un juego de su perfil (acaba en `#número`) y las horas se leen desde la propia web. Es una API no oficial: si cambia, quedan el marcador, el CSV y la entrada a mano.
 - **Compartir:** un enlace `#s=…` lleva dentro una copia de la estantería. Las fotos subidas a mano no caben.
 - **Publicar (opcional):** abre un aviso en GitHub y `.github/workflows/publicar.yml` guarda `data/users/<usuario>.json`. Se ve en `#u=<usuario>`. Cada persona solo puede cambiar la suya. Para retirar una a mano, borra su archivo.
 - **Seguridad:** todo lo que viene de otra persona pasa por `js/sanitize.js`. No leas códigos ni archivos ajenos sin él: esta web guarda el token del dueño.
-- **Lista de juegos:** se renueva cada mes con `.github/workflows/lista-juegos.yml` o con `node tools/build-gamelist.mjs`.
+- **Listas de juegos:** se renuevan cada semana con `.github/workflows/lista-juegos.yml` o con `node tools/build-gamelist.mjs` y `node tools/build-otherlist.mjs`.
 
 ## Horas de juego
 

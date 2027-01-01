@@ -5344,6 +5344,62 @@
    "updated_at": "2026-12-04 18:04:02",
    "cover_locked": true,
    "release_eu": "2011-03-25"
+  },
+  {
+   "id": 180,
+   "title": "Geronimo Stilton en el Reino de la Fantasía: El Videojuego",
+   "alt_title": "Geronimo Stilton in the Kingdom of Fantasy: The Videogame",
+   "platform": "PSP",
+   "year": 2011,
+   "genres": [
+    "Aventura"
+   ],
+   "developer": "Virtual Toys",
+   "publisher": "Sony Computer Entertainment",
+   "format": "fisico",
+   "edition": null,
+   "region": "PAL",
+   "status": "pendiente",
+   "rating": null,
+   "hours": 0,
+   "hours_source": "manual",
+   "notes": null,
+   "cover_url": "https://emicharev-cell.github.io/gameshelf/covers/extra/stilton-reino-fantasia.jpg",
+   "cover_local": "covers/extra/stilton-reino-fantasia.jpg",
+   "exophase_id": null,
+   "last_played": null,
+   "added_at": "2027-01-01 13:00:00",
+   "updated_at": "2027-01-01 13:00:00",
+   "cover_locked": true,
+   "release_eu": "2011-11-03"
+  },
+  {
+   "id": 181,
+   "title": "Geronimo Stilton: Regreso al Reino de la Fantasía - El Videojuego",
+   "alt_title": "Geronimo Stilton: Return to the Kingdom of Fantasy",
+   "platform": "PSP",
+   "year": 2012,
+   "genres": [
+    "Aventura"
+   ],
+   "developer": "Virtual Toys",
+   "publisher": "Sony Computer Entertainment",
+   "format": "fisico",
+   "edition": null,
+   "region": "PAL",
+   "status": "pendiente",
+   "rating": null,
+   "hours": 0,
+   "hours_source": "manual",
+   "notes": null,
+   "cover_url": "https://emicharev-cell.github.io/gameshelf/covers/extra/stilton-regreso-reino-fantasia.jpg",
+   "cover_local": "covers/extra/stilton-regreso-reino-fantasia.jpg",
+   "exophase_id": null,
+   "last_played": null,
+   "added_at": "2027-01-01 13:00:00",
+   "updated_at": "2027-01-01 13:00:00",
+   "cover_locked": true,
+   "release_eu": "2012-10-31"
   }
  ],
  "retro": [

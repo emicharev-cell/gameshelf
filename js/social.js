@@ -1,13 +1,13 @@
 // Interfaz de la v2: crear tu estantería, buscador de juegos, Exophase, amigos, compartir, copia y ayuda.
-import { esc, toast, debounce, fileToDataUrl } from './lib.js?v=202701011218';
-import { PLAT, platStyle, coverSrc, wireCovers } from './platforms.js?v=202701011218';
-import { normTitle } from './util.js?v=202701011218';
-import { loadList } from './gamelist.js?v=202701011218';
-import { parseExoLink, resolveExo } from './exophase.js?v=202701011218';
+import { esc, toast, debounce, fileToDataUrl } from './lib.js?v=202701011255';
+import { platStyle, coverSrc, wireCovers } from './platforms.js?v=202701011255';
+import { normTitle } from './util.js?v=202701011255';
+import { loadList, loadOthers } from './gamelist.js?v=202701011255';
+import { parseExoLink, resolveExo } from './exophase.js?v=202701011255';
 import {
   api, info, HOST, REPO, publicUrl, createProfile, setProfile, getFriends, setFriends, fetchPublished, fetchHost, readCode, myCatalog,
   shareCode, backupFile, readBackup, exoIds, syncExophase, importExo, fillCovers,
-} from './backend.js?v=202701011218';
+} from './backend.js?v=202701011255';
 
 let ui; // { openModal, closeModal, refresh, openGameForm, openImport, openDetail, fmtH, statuses, formats, qrDataUrl }
 const $ = s => document.querySelector(s);
@@ -30,11 +30,16 @@ export function setup(deps) {
   }
 }
 
+// Juegos de Exophase que aún no están en la estantería y que no se han enseñado antes
+let exoNew = null;
+const markSeen = list => setProfile({ exo: { ...info().profile.exo, seen: [...new Set([...(info().profile.exo?.seen || []), ...list.map(e => e.id)])] } });
+
 // ---------------------------------------------------------------- Franja superior
 export async function renderBanner() {
   const { mode, profile, view, owner } = info();
   const el = $('#banner');
   let html = '';
+  if (mode !== 'mine') exoNew = null;
   if (mode === 'host' && !owner) {
     html = profile
       ? `<span>👀 Estás viendo la estantería de <b>${esc(HOST.name)}</b></span><span class="spacer"></span><button class="btn sm" data-b="compare">⚖️ Comparar con la mía</button><button class="btn sm primary" data-b="home">← Mi estantería</button>`
@@ -51,12 +56,15 @@ export async function renderBanner() {
       html = `<span>💾 <b>Haz una copia de tu estantería.</b> Está guardada solo en este navegador: si borras sus datos, se pierde.</span><span class="spacer"></span><button class="btn sm ghost" data-b="later">Ahora no</button><button class="btn sm primary" data-b="backup">Descargar copia</button>`;
     }
   }
+  if (!html && exoNew) html = `<span>🏆 <b>${exoNew.missing.length === 1 ? 'Hay 1 juego nuevo' : `Hay ${exoNew.missing.length} juegos nuevos`} en tu Exophase:</b> ${esc(exoNew.missing.slice(0, 3).map(e => e.title).join(', '))}${exoNew.missing.length > 3 ? '…' : ''}</span><span class="spacer"></span><button class="btn sm ghost" data-b="exoskip">Ahora no</button><button class="btn sm primary" data-b="exonew">Ver y añadir</button>`;
   el.innerHTML = html; el.hidden = !html;
   el.querySelectorAll('[data-b]').forEach(b => b.onclick = async () => {
     const k = b.dataset.b;
     if (k === 'home') home();
     if (k === 'help') openHelp();
     if (k === 'new') openWelcome();
+    if (k === 'exoskip') { await markSeen(exoNew.missing); exoNew = null; renderBanner(); }
+    if (k === 'exonew') { openExoImport({ updated: 0, missing: exoNew.missing }); exoNew = null; renderBanner(); }
     if (k === 'later') { sessionStorage.setItem('gs_nobk', '1'); renderBanner(); }
     if (k === 'backup') { await backupFile(); renderBanner(); toast('Copia descargada', 'ok'); }
     if (k === 'save') { await addFriend(info().view); renderBanner(); }
@@ -102,57 +110,65 @@ function openStart() {
 }
 
 // ---------------------------------------------------------------- Buscador para añadir juegos
+// Solo se pide el nombre: consola, fecha, carátula, estudio y géneros salen de las listas de la web.
+const SA_HINT = '<p class="empty">Escribe el nombre, en español o en inglés, y pulsa ＋. Todo lo demás se rellena solo.</p>';
 export async function openSearchAdd() {
   const body = ui.openModal(`<h2>🔎 Añadir juegos</h2>
-    <div class="search-add"><input type="text" id="saQ" placeholder="Escribe el nombre de un juego…" autocomplete="off">
-      <select id="saPlat" aria-label="Consola"><option value="">Todas las consolas</option>${Object.keys(PLAT).filter(p => p !== 'Virtual Boy').map(p => `<option>${esc(p)}</option>`).join('')}</select></div>
-    <div class="row sa-opts"><span>Añadir como</span><select id="saFmt" aria-label="Formato">${Object.entries(ui.formats).map(([k, l]) => `<option value="${k}">${esc(l)}</option>`).join('')}</select>
-      <select id="saSt" aria-label="Estado">${Object.entries(ui.statuses).map(([k, s]) => `<option value="${k}" ${k === 'pendiente' ? 'selected' : ''}>${esc(s.label)}</option>`).join('')}</select>
-      <span class="spacer"></span><button class="linkbtn" id="saManual">✍️ A mano</button></div>
-    <div id="saRes" class="sa-res"><p class="empty">Busca en español o en inglés. Pulsa ＋ y listo: puedes añadir varios seguidos.</p></div>`, { wide: true });
-  const q = body.querySelector('#saQ'), plat = body.querySelector('#saPlat'), res = body.querySelector('#saRes');
-  let list = null, turn = 0, shown = [];
+    <div class="search-add"><input type="text" id="saQ" placeholder="Escribe el nombre de un juego…" autocomplete="off"></div>
+    <div id="saRes" class="sa-res">${SA_HINT}</div>`, { wide: true });
+  const q = body.querySelector('#saQ'), res = body.querySelector('#saRes');
+  let nin = null, oth = null, turn = 0, shown = [];
   q.focus();
-  const ready = loadList().then(l => { list = l; }).catch(e => { toast(e.message + '. Buscaré solo en Wikipedia.', 'err'); });
-  const games = (await api('/api/games'));
-  const owned = g => games.some(x => x.platform === g.platform && normTitle(x.title) === normTitle(g.title));
-  const card = (g, i) => `<div class="sa-card"><div class="cover">${cover(g)}</div><div class="sa-t">${pill(g.platform)}<b>${esc(g.title)}</b><small>${g.date ? fdate(g.date) : esc(g.year || '')}</small></div>
-    ${owned(g) ? '<button class="btn sm" disabled>✔ La tienes</button>' : `<button class="btn sm primary" data-i="${i}">＋ Añadir</button>`}</div>`;
-  const paint = (extra = '') => {
-    res.innerHTML = (shown.length ? `<div class="sa-grid">${shown.map(card).join('')}</div>` : '') + extra;
-    wireCovers(res);
-    res.querySelectorAll('[data-i]').forEach(b => b.onclick = () => add(shown[+b.dataset.i], b));
-    res.querySelector('#saWiki')?.addEventListener('click', () => wiki(turn));
+  const ready = Promise.all([loadList().then(l => { nin = l; }, () => {}), loadOthers().then(l => { oth = l; }, () => {})]);
+  const games = [...await api('/api/games')];
+  const key = (t, p) => normTitle(t) + '|' + p;
+  const owned = new Set(games.flatMap(g => [g.title, g.alt_title].filter(Boolean).map(t => key(t, g.platform))));
+  const has = (g, p) => owned.has(key(g.title, p)) || (g.alt && owned.has(key(g.alt, p)));
+  const short = p => esc(platStyle(p).short);
+  const card = (g, i) => {
+    const one = g.versions.length === 1, v0 = g.versions[0];
+    const btn = (v, j) => (has(g, v.platform) ? `<button class="btn sm" disabled title="${esc(v.platform)}">✔ ${one ? 'La tienes' : short(v.platform)}</button>` : `<button class="btn sm primary" data-i="${i}" data-j="${j}" title="Añadir para ${esc(v.platform)}">＋ ${one ? 'Añadir' : short(v.platform)}</button>`);
+    return `<div class="sa-card"><div class="cover" data-c="${i}">${cover({ ...g, platform: v0.platform })}</div><div class="sa-t">${one ? pill(v0.platform) : ''}<b>${esc(g.title)}</b><small>${one && v0.date ? fdate(v0.date) : Math.min(...g.versions.map(v => v.year || 9999)) % 9999 || ''}</small></div><div class="sa-btns">${g.versions.map(btn).join('')}</div></div>`;
   };
-  const moreBtn = '<div class="row" style="justify-content:center;margin-top:16px"><button class="btn" id="saWiki">¿No está? Buscar en Wikipedia (PlayStation, Xbox, PC…)</button></div>';
-  async function add(g, b) {
+  function find(text) {
+    const a = (nin?.search(text, '', 30) || []).map(g => ({ ...g, versions: [{ platform: g.platform, date: g.date, year: g.date ? +g.date.slice(0, 4) : null }] }));
+    const seen = new Set(a.flatMap(g => [g.title, g.alt].filter(Boolean).map(t => key(t, g.platform))));
+    const b = (oth?.search(text, '', 24) || []).map(g => ({ ...g, versions: g.versions.filter(v => !seen.has(key(g.title, v.platform)) && !(g.alt && seen.has(key(g.alt, v.platform)))) })).filter(g => g.versions.length);
+    return [...a, ...b].sort((x, y) => y.score - x.score).slice(0, 40);
+  }
+  async function add(g, platform, b, label) {
     b.disabled = true;
-    if (!g.platform || g.wiki) return ui.openGameForm({ title: g.title, platform: plat.value, year: g.year, cover_url: g.cover, format: body.querySelector('#saFmt').value, status: body.querySelector('#saSt').value });
     try {
-      const c = await api('/api/games', { method: 'POST', body: { title: g.title, alt_title: g.alt || undefined, platform: g.platform, release_eu: g.date || undefined, publisher: g.publisher, developer: g.developer, cover_url: g.cover || undefined, nid: g.nid, format: body.querySelector('#saFmt').value, status: body.querySelector('#saSt').value } });
-      if (!games.includes(c)) games.push(c);
-      b.textContent = '✔ Añadido'; b.classList.remove('primary');
+      const c = await api('/api/games', { method: 'POST', body: { title: g.title, alt_title: g.alt || undefined, platform, nid: g.nid, format: platform === 'PC' ? 'digital' : 'fisico', status: 'pendiente', cover_url: g.cover || undefined, auto: true } });
+      owned.add(key(g.title, platform));
+      b.textContent = `✔ ${label}`; b.classList.remove('primary');
+      toast(`✔ ${c.title} añadido`, 'ok');
       ui.refresh();
     } catch (e) { b.disabled = false; fail(e); }
   }
-  async function wiki(t) {
-    res.querySelector('#saWiki')?.replaceWith(Object.assign(document.createElement('div'), { className: 'loading', innerHTML: '<span class="spinner"></span> Buscando en Wikipedia…' }));
-    const found = await api(`/api/covers/search?title=${encodeURIComponent(q.value)}&platform=${encodeURIComponent(plat.value || 'Otra')}`).catch(() => []);
-    if (t !== turn) return;
-    const extra = found.slice(0, 12).map(c => ({ title: c.title, cover: c.thumb || c.cover, platform: plat.value || 'Otra', wiki: true }));
-    shown = shown.filter(x => !x.wiki).concat(extra);
-    paint(extra.length ? '<p class="empty">Los de Wikipedia se añaden revisando antes la ficha.</p>' : '<p class="empty">Nada en Wikipedia con ese nombre. Puedes añadirlo <b>a mano</b>.</p>');
-  }
   const run = async () => {
     const t = ++turn, text = q.value.trim();
-    if (text.length < 2) { shown = []; res.innerHTML = '<p class="empty">Busca en español o en inglés. Pulsa ＋ y listo: puedes añadir varios seguidos.</p>'; return; }
-    if (!list) { res.innerHTML = '<div class="loading"><span class="spinner"></span> Cargando la lista de juegos (solo la primera vez)…</div>'; await ready; if (t !== turn) return; }
-    shown = list ? list.search(text, plat.value, 30) : [];
-    paint(moreBtn);
-    if (!shown.length) wiki(t);
+    if (text.length < 2) { shown = []; res.innerHTML = SA_HINT; return; }
+    if (!nin || !oth) { res.innerHTML = '<div class="loading"><span class="spinner"></span> Cargando la lista de juegos (solo la primera vez)…</div>'; await ready; if (t !== turn) return; }
+    shown = find(text);
+    paint(text);
+    // Las carátulas que aún no están en la lista se piden cuando se deja de escribir
+    clearTimeout(coverTimer);
+    coverTimer = setTimeout(async () => {
+      const n = await oth?.fetchCovers(shown).catch(() => 0);
+      if (!n || t !== turn) return;
+      const fresh = new Map(find(text).map(g => [g.title + g.wiki, g.cover]));
+      shown.forEach((g, i) => { if (g.wiki && !g.cover && (g.cover = fresh.get(g.title + g.wiki))) { const box = res.querySelector(`[data-c="${i}"]`); if (box) { box.innerHTML = cover({ ...g, platform: g.versions[0].platform }); wireCovers(box); } } });
+    }, 500);
   };
-  q.oninput = debounce(run, 180); plat.onchange = run;
-  body.querySelector('#saManual').onclick = () => ui.openGameForm({ title: q.value.trim(), platform: plat.value });
+  let coverTimer = 0;
+  const paint = text => {
+    res.innerHTML = `${shown.length ? `<div class="sa-grid">${shown.map(card).join('')}</div>` : `<p class="empty">No encuentro «${esc(text)}». Prueba con menos palabras o con el nombre en inglés.<br><button class="linkbtn" id="saManual">Si es un juego muy raro, puedes añadirlo a mano</button></p>`}`;
+    wireCovers(res);
+    res.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { const g = shown[+b.dataset.i], v = g.versions[+b.dataset.j]; add(g, v.platform, b, g.versions.length === 1 ? 'Añadido' : platStyle(v.platform).short); });
+    res.querySelector('#saManual')?.addEventListener('click', () => ui.openGameForm({ title: text }));
+  };
+  q.oninput = debounce(run, 180);
 }
 
 // ---------------------------------------------------------------- Exophase
@@ -200,6 +216,7 @@ export async function openExo() {
 
 const isDemo = e => /\bdemo\b|welcome version/i.test(e.title);
 function openExoImport(r) {
+  if (info().mode === 'mine' && r.missing.length) markSeen(r.missing).catch(() => {});
   const min = 0.5, rows = [...r.missing].sort((a, b) => b.hours - a.hours || a.title.localeCompare(b.title, 'es'));
   const body = ui.openModal(`<h2>${rows.length ? `Hay ${rows.length} juegos que no están en tu estantería` : '✔ Todo al día'}</h2>
     <p class="lead">${r.updated ? `${r.updated} juegos actualizados. ` : ''}${rows.length ? 'Marca los que quieras añadir. Se ponen como digitales; lo puedes cambiar luego en su ficha.' : 'No falta ningún juego por añadir.'}</p>
@@ -226,7 +243,9 @@ function openExoImport(r) {
 async function autoSync() {
   const { profile } = info();
   if (!profile.exo?.ids?.length || (profile.exo.last && Date.now() - Date.parse(profile.exo.last) < 6 * 36e5)) return;
-  try { const r = await syncExophase(); ui.refresh(); if (r.updated) toast(`🏆 Exophase: ${r.updated} juegos actualizados`, 'ok'); }
+  try { const r = await syncExophase(); ui.refresh(); if (r.updated) toast(`🏆 Exophase: ${r.updated} juegos actualizados`, 'ok');
+    const seen = new Set(info().profile.exo?.seen || []), fresh = r.missing.filter(e => !seen.has(e.id) && !isDemo(e));
+    if (fresh.length) { exoNew = { missing: fresh }; renderBanner(); } }
   catch (e) { console.warn('Exophase:', e.message); }
 }
 
@@ -389,7 +408,7 @@ export function openHelp(part) {
   const d = (id, t, h) => `<details ${part === id || (!part && id === 'what') ? 'open' : ''}><summary>${t}</summary><div>${h}</div></details>`;
   const body = ui.openModal(`<h2>❓ Cómo funciona</h2><div class="help">
     ${d('what', '¿Qué es GameShelf?', '<p>Una estantería virtual con tus juegos: carátulas, horas, lo que has terminado y lo que tienes pendiente. Es gratis, no hay que registrarse y nadie tiene que mantenerla por ti.</p>')}
-    ${d('add', 'Añadir juegos', '<p>Pulsa <b>＋ Añadir</b> y escribe el nombre, en español o en inglés. Los de Nintendo salen con su carátula y su fecha de salida en España. Los de PlayStation, Xbox o PC se buscan en Wikipedia: eliges la imagen y revisas la ficha antes de guardar. Si no aparece, añádelo a mano.</p>')}
+    ${d('add', 'Añadir juegos', '<p>Pulsa <b>＋ Añadir</b> y escribe el nombre, en español o en inglés. No tienes que rellenar nada más: la carátula, la consola, la fecha, el estudio y los géneros se ponen solos. Si el juego salió en varias consolas, pulsa la tuya. Luego puedes abrirlo para apuntar tus horas o cambiar cualquier dato.</p>')}
     ${d('cover', 'Cambiar una carátula', '<p>Abre el juego y pulsa <b>🖼 Cambiar carátula</b>. Puedes elegir otra de las que salen, pegar la dirección de una imagen o subir una foto tuya.</p>')}
     ${d('exo', '¿Qué es Exophase y por qué me conviene?', `<p>Es una web gratuita que apunta los juegos y las horas de tus cuentas de Nintendo, PlayStation, Xbox, Steam… Si la conectas, aquí no tendrás que escribir las horas.</p><ol class="how"><li>Crea tu cuenta en <a href="https://www.exophase.com/" target="_blank" rel="noopener">exophase.com</a>.</li><li>Añade allí tus consolas y espera a que lea tus juegos. Tu perfil tiene que ser público.</li><li>Vuelve aquí y conéctala:</li></ol>${EXO_HOW}<p>A partir de ahí las horas se actualizan cada vez que abres GameShelf, como mucho cada 6 horas. Las consolas antiguas (3DS, Wii U, DS…) no salen en Exophase: esas horas se ponen a mano.</p>`)}
     ${d('friends', 'Amigos', '<p>Pulsa <b>🔗 Compartir</b> y manda tu enlace. Cuando abras el de un amigo, dale a <b>Guardar en amigos</b>: podrás volver a verlo y comparar qué juegos tenéis en común y quién ha jugado más.</p>')}

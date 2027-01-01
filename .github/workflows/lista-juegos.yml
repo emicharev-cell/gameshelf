@@ -1,23 +1,24 @@
 name: Lista de juegos
 on:
   schedule:
-    - cron: '23 4 3 * *'
+    - cron: '23 4 * * 1'
   workflow_dispatch:
 permissions:
   contents: write
 jobs:
   lista:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }
       - run: node tools/build-gamelist.mjs
+      - run: node tools/build-otherlist.mjs
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/gamelist.json
+          git add data/gamelist.json data/gamelist2.json
           git diff --cached --quiet && exit 0
-          git commit -qm "Lista de juegos de Nintendo España actualizada"
+          git commit -qm "Listas de juegos actualizadas"
           for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 3; done
           exit 1

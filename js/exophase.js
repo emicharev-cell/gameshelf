@@ -2,7 +2,7 @@
 // No es una API oficial: si algún día deja de responder, siguen funcionando el marcador y el resto de importadores.
 // Cada enlace de juego del perfil termina en #número, que identifica esa cuenta EN UNA plataforma (Nintendo, PSN…):
 // quien tenga varias pega un enlace de cada una.
-import { normTitle, normalizePlatform, similarity, parseHours, PLATFORMS } from './util.js?v=202701011218';
+import { normTitle, normalizePlatform, similarity, parseHours, PLATFORMS } from './util.js?v=202701011255';
 
 export function parseExoLink(text) {
   const s = String(text || '').trim();
@@ -11,8 +11,10 @@ export function parseExoLink(text) {
 }
 
 const ENV = { steam: 'PC', gog: 'PC', epic: 'PC', origin: 'PC', ubisoft: 'PC', blizzard: 'PC', psn: 'PlayStation 4', xbox: 'Xbox One', nintendo: 'Nintendo Switch', retro: 'Otra' };
+// Nombres propios de Exophase que no son una consola: PC de PlayStation o Xbox y gafas de realidad virtual
+const SLUG = s => (/\bpc\b|windows/.test(s) ? 'PC' : /vr2/.test(s) ? 'PlayStation 5' : /vr/.test(s) ? 'PlayStation 4' : /series/.test(s) ? 'Xbox Series X|S' : normalizePlatform(s));
 function platformsOf(g) {
-  const out = (g.meta?.platforms || []).map(p => normalizePlatform(String(p.slug || p.name || '').replace(/-/g, ' '))).filter(p => p in PLATFORMS);
+  const out = (g.meta?.platforms || []).map(p => SLUG(String(p.slug || p.name || '').toLowerCase().replace(/-/g, ' '))).filter(p => p in PLATFORMS);
   return out.length ? [...new Set(out)] : [ENV[g.meta?.environment_slug] || 'Otra'];
 }
 export function normalizeExo(g) {

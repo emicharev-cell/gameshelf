@@ -2,7 +2,7 @@
 // IMPORTANTE: esta web puede tener guardado el token de GitHub del dueño, así que nada de lo que llegue de otra
 // persona se pinta sin pasar por aquí: solo campos conocidos, con su tipo, longitud y valores permitidos.
 // Sin dependencias del navegador: lo usa también tools/publish-catalog.mjs en GitHub Actions.
-import { PLATFORMS } from './util.js?v=202701011218';
+import { PLATFORMS } from './util.js?v=202701011255';
 
 export const STATUSES = ['jugando', 'pendiente', 'completado', 'masterizado'];
 export const FORMATS = ['fisico', 'digital', 'especial'];
@@ -10,7 +10,7 @@ export const SOURCES = ['manual', 'exophase', 'retroarch', 'csv'];
 export const MAX_GAMES = 5000;
 const PLATS = new Set([...Object.keys(PLATFORMS), 'Virtual Boy']);
 const RETRO_ICON = { 'Nintendo 64': 'n64', 'Game Boy Advance': 'gba', 'Game Boy': 'gb', SNES: 'snes', NES: 'nes', GameCube: 'gc', 'Mega Drive': 'md', 'Virtual Boy': 'vb' };
-const IMG_HOSTS = ['www.nintendo.com', 'upload.wikimedia.org', 'm.exophase.com'];
+const IMG_HOSTS = ['www.nintendo.com', 'upload.wikimedia.org', 'm.exophase.com', 'emicharev-cell.github.io'];
 
 // eslint-disable-next-line no-control-regex
 export const str = (v, max = 200) => (v == null ? '' : String(v).replace(/[\u0000-\u001f\u007f<>]/g, ' ').replace(/ {2,}/g, ' ').trim().slice(0, max));

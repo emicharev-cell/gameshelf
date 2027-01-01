@@ -7,15 +7,15 @@
 // · Tres modos (v2): 'host' = la estantería del dueño de la web (lo de arriba), 'mine' = la estantería de cualquier
 //   otra persona, guardada en SU navegador (store.js), y 'view' = la de un amigo, en solo lectura.
 // Expone api(url, {method, body}) con las mismas rutas que tenía el servidor Node, para que la UI no cambie.
-import { normalizePlatform, normTitle, bestMatch, round1, parseHours } from './util.js?v=202701011218';
-import { parseCSV, parseRetroArch, parseExophase } from './importers.js?v=202701011218';
-import { searchCovers } from './covers.js?v=202701011218';
-import * as store from './store.js?v=202701011218';
-import { cleanCatalog, cleanAmiibo, cleanRetro, str } from './sanitize.js?v=202701011218';
-import { encode, decode } from './codec.js?v=202701011218';
-import { loadList } from './gamelist.js?v=202701011218';
-import { fetchExo, planSync, isRetroApp, retroApp } from './exophase.js?v=202701011218';
-import { identifyItem, identifyShelf, setVisionKey, visionAvailable } from './vision.js?v=202701011218';
+import { normalizePlatform, normTitle, bestMatch, round1, parseHours } from './util.js?v=202701011255';
+import { parseCSV, parseRetroArch, parseExophase } from './importers.js?v=202701011255';
+import { searchCovers } from './covers.js?v=202701011255';
+import * as store from './store.js?v=202701011255';
+import { cleanCatalog, cleanAmiibo, cleanRetro, str } from './sanitize.js?v=202701011255';
+import { encode, decode } from './codec.js?v=202701011255';
+import { loadList, loadOthers } from './gamelist.js?v=202701011255';
+import { fetchExo, planSync, isRetroApp, retroApp } from './exophase.js?v=202701011255';
+import { identifyItem, identifyShelf, setVisionKey, visionAvailable } from './vision.js?v=202701011255';
 
 // ---------------------------------------------------------------- Configuración del repo
 const DEFAULT = { owner: 'emicharev-cell', repo: 'gameshelf', branch: 'main' };
@@ -146,7 +146,7 @@ export async function syncExophase(ids = exoIds(), onPage) {
   const plan = planSync(games, retro, exo);
   for (const u of plan.updates) update(u.id, u.set);
   for (const u of plan.retroUpdates) { Object.assign(retro.find(r => r.id === u.id), u.set); retroDirty = true; }
-  if (mode === 'mine') { profile.exo = { ids, last: new Date().toISOString() }; await saveProfile(false); }
+  if (mode === 'mine') { profile.exo = { ...profile.exo, ids, last: new Date().toISOString() }; await saveProfile(false); }
   else if (plan.updates.length || plan.retroUpdates.length) await saveNow('horas de Exophase');
   const real = plan.updates.filter(u => 'hours' in u.set || 'status' in u.set);
   return { updated: real.length, retro: plan.retroUpdates.length, missing: plan.missing.filter(e => !isRetroApp(e.title)), total: exo.length };
@@ -161,11 +161,11 @@ export async function importExo(items) {
     const ref = list?.find(e.title.replace(/\s*\(Spanish Ver\.\)/i, '').replace(/ Version$/i, ''), platform) || list?.find(e.title.replace(/\s*\(Spanish Ver\.\)/i, ''), platform);
     const title = ref?.title || e.title;
     if (findDuplicate(title, platform)?.kind === 'exact') continue;
-    create({
+    create(await complete({
       title, alt_title: e.title, platform, hours: e.hours, hours_source: 'exophase', format: 'digital', last_played: e.last_played,
       status: e.percent >= 100 ? 'masterizado' : e.complete ? 'completado' : e.hours >= 1 ? 'jugando' : 'pendiente',
       exophase_id: e.id, exophase_title: e.title, in_exophase: true, nid: ref?.nid || null, cover_url: ref?.cover || null, release_eu: ref?.date || undefined, publisher: ref?.publisher || null, developer: ref?.developer || null,
-    });
+    }, false));
     n++;
   }
   if (n) await saveNow(`añadidos ${n} juegos de Exophase`);
@@ -541,6 +541,24 @@ function update(id, input) {
   return g;
 }
 
+/** Completa lo que falte de un juego nuevo (fecha, estudio, géneros, carátula) con las listas de la web. Nunca pisa lo que ya trae. */
+async function complete(input, live = true) {
+  const [nin, oth] = await Promise.all([loadList().catch(() => null), loadOthers().catch(() => null)]);
+  const platform = normalizePlatform(input.platform), names = [input.title, input.alt_title].filter(Boolean);
+  const a = (input.nid && nin?.byId(input.nid)) || names.map(t => nin?.find(t, platform)).find(Boolean);
+  let b = [...names, a?.alt].filter(Boolean).map(t => oth?.find(t, platform)).find(Boolean);
+  const v = b?.versions.find(x => x.platform === platform);
+  if (v && !b.cover && !a?.cover && !input.cover_url && live && await oth.fetchCovers([b]).catch(() => 0)) b = oth.find(b.title, platform) || b;
+  const out = { ...input, platform };
+  const put = (k, ...vals) => { if (out[k] == null || out[k] === '' || (Array.isArray(out[k]) && !out[k].length)) { const x = vals.find(y => y != null && y !== '' && !(Array.isArray(y) && !y.length)); if (x != null) out[k] = x; } };
+  put('nid', a?.nid);
+  if (!out.year) put('release_eu', a?.date, v?.date);
+  if (!out.release_eu) put('year', v?.year);
+  put('developer', a?.developer, b?.developer); put('publisher', a?.publisher, b?.publisher); put('genres', a?.genres, b?.genres);
+  put('alt_title', a?.alt, b?.alt);
+  put('cover_url', a?.cover, v && b.cover);
+  return out;
+}
 function findDuplicate(title, platform) {
   const nt = normTitle(title), p = normalizePlatform(platform);
   const same = games.find(g => normTitle(g.title) === nt && g.platform === p);
@@ -688,8 +706,8 @@ export async function api(url, { method = 'GET', body = {} } = {}) {
     const { force, ...input } = body;
     const dup = findDuplicate(input.title, input.platform);
     if (dup?.kind === 'exact' && !force) throw err('Ya está en tu catálogo', 409, { duplicate: dup });
-    const g = create(input);
-    if (input.cover_url) await setCover(g.id, input.cover_url, { lock: !input.nid });
+    const auto = await complete(input), g = create(auto);
+    if (auto.cover_url) await setCover(g.id, auto.cover_url, { lock: !!input.cover_url && !input.nid && !input.auto });
     else { scheduleSave(`añadido ${g.title}`); autoCovers([g]); }
     return g;
   }
@@ -697,7 +715,7 @@ export async function api(url, { method = 'GET', body = {} } = {}) {
     const created = [], skipped = [];
     for (const input of body.games || []) {
       if (findDuplicate(input.title, input.platform)?.kind === 'exact') { skipped.push({ title: input.title, reason: 'duplicado' }); continue; }
-      created.push(create(input));
+      created.push(create(await complete(input)));
     }
     if (created.length) { scheduleSave(`añadidos ${created.length} juegos desde foto de estantería`); autoCovers(created); }
     return { created, skipped };

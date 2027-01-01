@@ -645,7 +645,7 @@ body:not(.is-mine) .mine-only, body:not(.is-host) .host-only { display: none !im
 .search-add select { height: 46px; max-width: 200px; }
 .sa-opts { margin: 10px 0 14px; font-size: 13px; color: var(--muted); }
 .sa-opts select { height: 32px; font-size: 13px; }
-.sa-res { min-height: 320px; }
+.sa-res { min-height: 320px; margin-top: 18px; }
 .sa-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 18px 14px; }
 .sa-card { display: flex; flex-direction: column; gap: 8px; }
 .sa-card .cover, .cmp-grid .cover, .f-covers .cover { aspect-ratio: 1; }
@@ -688,3 +688,5 @@ body:not(.is-mine) .mine-only, body:not(.is-host) .host-only { display: none !im
 .sagas-top li[data-saga], .sagas-top li[data-id] { cursor: pointer; }
 .saga-pick { margin: 14px 0 6px; font-size: 14px; scroll-margin-top: 12px; }
 .saga-pick select { max-width: 100%; scroll-margin-top: 50px; }
+.sa-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+.sa-btns .btn:only-child { flex: 1; justify-content: center; }
