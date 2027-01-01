@@ -1,12 +1,30 @@
 {
- "synced_at": "2026-12-29T18:22:16.469Z",
+ "synced_at": "2027-01-01T12:12:07.540Z",
  "games": [
+  {
+   "id": 864961,
+   "title": "Pokémon Legends: Z-A",
+   "platform": "Switch/Switch 2",
+   "playtime": "92h 4m",
+   "last_played": "2026-12-31",
+   "status": "complete",
+   "percent": 0
+  },
+  {
+   "id": 937290,
+   "title": "Pokémon LeafGreen Version (Spanish Ver.)",
+   "platform": "Switch",
+   "playtime": "26h 57m",
+   "last_played": "2026-12-29",
+   "status": "partial",
+   "percent": 0
+  },
   {
    "id": 851441,
    "title": "Hollow Knight: Silksong",
    "platform": "Switch/Switch 2",
-   "playtime": "92h 39m",
-   "last_played": "2026-12-28",
+   "playtime": "93h 10m",
+   "last_played": "2026-12-29",
    "status": "complete",
    "percent": 0
   },
@@ -79,15 +97,6 @@
    "platform": "Switch",
    "playtime": "4h 4m",
    "last_played": "2026-12-19",
-   "status": "partial",
-   "percent": 0
-  },
-  {
-   "id": 937290,
-   "title": "Pokémon LeafGreen Version (Spanish Ver.)",
-   "platform": "Switch",
-   "playtime": "26h 55m",
-   "last_played": "2026-12-17",
    "status": "partial",
    "percent": 0
   },
@@ -188,15 +197,6 @@
    "playtime": "6m",
    "last_played": "2026-11-17",
    "status": "partial",
-   "percent": 0
-  },
-  {
-   "id": 864961,
-   "title": "Pokémon Legends: Z-A",
-   "platform": "Switch/Switch 2",
-   "playtime": "77h 42m",
-   "last_played": "2026-11-15",
-   "status": "complete",
    "percent": 0
   },
   {
