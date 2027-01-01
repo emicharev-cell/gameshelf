@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2027-01-01T12:59:40.608Z",
+ "updated_at": "2027-01-01T13:00:02.188Z",
  "games": [
   {
    "id": 1,
@@ -5425,6 +5425,34 @@
    "last_played": null,
    "added_at": "2027-01-01 12:59:34",
    "updated_at": "2027-01-01 12:59:35",
+   "cover_locked": false
+  },
+  {
+   "id": 183,
+   "title": "Invizimalsː La otra dimensión",
+   "platform": "PSP",
+   "year": 2010,
+   "genres": [
+    "Acción"
+   ],
+   "developer": "Novarama",
+   "publisher": "Sony Interactive Entertainment",
+   "format": "fisico",
+   "edition": null,
+   "region": null,
+   "status": "pendiente",
+   "rating": null,
+   "hours": 0,
+   "hours_source": "manual",
+   "notes": null,
+   "cover_url": "https://upload.wikimedia.org/wikipedia/en/3/3e/Invizimals_Shadow_Zone.jpg",
+   "cover_local": "covers/183-myd02t03.jpg",
+   "exophase_id": null,
+   "last_played": null,
+   "added_at": "2027-01-01 13:00:00",
+   "updated_at": "2027-01-01 13:00:02",
+   "release_eu": "2010-11-12",
+   "alt_title": "Invizimals: Shadow Zone",
    "cover_locked": false
   }
  ],
