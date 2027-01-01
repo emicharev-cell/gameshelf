@@ -2,7 +2,7 @@
 // No es una API oficial: si algún día deja de responder, siguen funcionando el marcador y el resto de importadores.
 // Cada enlace de juego del perfil termina en #número, que identifica esa cuenta EN UNA plataforma (Nintendo, PSN…):
 // quien tenga varias pega un enlace de cada una.
-import { normTitle, normalizePlatform, similarity, parseHours, PLATFORMS } from './util.js?v=202701011204';
+import { normTitle, normalizePlatform, similarity, parseHours, PLATFORMS } from './util.js?v=202701011218';
 
 export function parseExoLink(text) {
   const s = String(text || '').trim();

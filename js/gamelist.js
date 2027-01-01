@@ -1,5 +1,5 @@
 // Lista de juegos de Nintendo España (data/gamelist.json, la crea tools/build-gamelist.mjs). Se descarga solo cuando hace falta.
-import { normTitle } from './util.js?v=202701011204';
+import { normTitle } from './util.js?v=202701011218';
 
 let loading = null;
 export function loadList(url = 'data/gamelist.json') {

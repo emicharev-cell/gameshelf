@@ -1,13 +1,13 @@
 // Interfaz de la v2: crear tu estantería, buscador de juegos, Exophase, amigos, compartir, copia y ayuda.
-import { esc, toast, debounce, fileToDataUrl } from './lib.js?v=202701011204';
-import { PLAT, platStyle, coverSrc, wireCovers } from './platforms.js?v=202701011204';
-import { normTitle } from './util.js?v=202701011204';
-import { loadList } from './gamelist.js?v=202701011204';
-import { parseExoLink, resolveExo } from './exophase.js?v=202701011204';
+import { esc, toast, debounce, fileToDataUrl } from './lib.js?v=202701011218';
+import { PLAT, platStyle, coverSrc, wireCovers } from './platforms.js?v=202701011218';
+import { normTitle } from './util.js?v=202701011218';
+import { loadList } from './gamelist.js?v=202701011218';
+import { parseExoLink, resolveExo } from './exophase.js?v=202701011218';
 import {
   api, info, HOST, REPO, publicUrl, createProfile, setProfile, getFriends, setFriends, fetchPublished, fetchHost, readCode, myCatalog,
   shareCode, backupFile, readBackup, exoIds, syncExophase, importExo, fillCovers,
-} from './backend.js?v=202701011204';
+} from './backend.js?v=202701011218';
 
 let ui; // { openModal, closeModal, refresh, openGameForm, openImport, openDetail, fmtH, statuses, formats, qrDataUrl }
 const $ = s => document.querySelector(s);

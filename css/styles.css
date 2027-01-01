@@ -680,3 +680,11 @@ body:not(.is-mine) .mine-only, body:not(.is-host) .host-only { display: none !im
 .mode-badge { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 230px; }
 @media (max-width: 1480px) and (min-width: 861px) { .is-editor .top-actions .btn:not(#btnAdd) .lbl { display: none; } }
 @media (max-width: 860px) { .mode-badge { max-width: 170px; } }
+
+/* ---------- Juegos de una franquicia por horas (Estadísticas) ---------- */
+.cons-chips button { font: inherit; color: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; padding: 4px 10px; border-radius: 999px; background: var(--panel2); border: 1px solid var(--line); }
+.cons-chips button:hover, .cons-chips button:focus-visible { border-color: var(--accent); }
+#sagaRank .h { min-width: 92px; }
+.sagas-top li[data-saga], .sagas-top li[data-id] { cursor: pointer; }
+.saga-pick { margin: 14px 0 6px; font-size: 14px; scroll-margin-top: 12px; }
+.saga-pick select { max-width: 100%; scroll-margin-top: 50px; }

@@ -2,7 +2,7 @@
 // IMPORTANTE: esta web puede tener guardado el token de GitHub del dueño, así que nada de lo que llegue de otra
 // persona se pinta sin pasar por aquí: solo campos conocidos, con su tipo, longitud y valores permitidos.
 // Sin dependencias del navegador: lo usa también tools/publish-catalog.mjs en GitHub Actions.
-import { PLATFORMS } from './util.js?v=202701011204';
+import { PLATFORMS } from './util.js?v=202701011218';
 
 export const STATUSES = ['jugando', 'pendiente', 'completado', 'masterizado'];
 export const FORMATS = ['fisico', 'digital', 'especial'];

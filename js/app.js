@@ -1,10 +1,10 @@
 // GameShelf — frontend (vanilla JS, sin build).
-import { esc, toast, fileToDataUrl, debounce } from './lib.js?v=202701011204';
-import { api, load, claimFromHash, saveCreds, clearCreds, getCreds, hasCreds, editorLink, publicUrl, exportJSON, setSaveListener, checkWrite, REPO, initMode, info } from './backend.js?v=202701011204';
-import { PLAT, platStyle, coverSrc, fallbackCover, wireCovers } from './platforms.js?v=202701011204';
-import { renderAmiibo } from './amiibo.js?v=202701011204';
-import * as social from './social.js?v=202701011204';
-import { parseHours } from './util.js?v=202701011204';
+import { esc, toast, fileToDataUrl, debounce } from './lib.js?v=202701011218';
+import { api, load, claimFromHash, saveCreds, clearCreds, getCreds, hasCreds, editorLink, publicUrl, exportJSON, setSaveListener, checkWrite, REPO, initMode, info } from './backend.js?v=202701011218';
+import { PLAT, platStyle, coverSrc, fallbackCover, wireCovers } from './platforms.js?v=202701011218';
+import { renderAmiibo } from './amiibo.js?v=202701011218';
+import * as social from './social.js?v=202701011218';
+import { parseHours } from './util.js?v=202701011218';
 
 // ---------------------------------------------------------------- Estado
 const STATUS = {
@@ -1171,17 +1171,41 @@ function sagaData() {
   const bar = (label, w, c, v, title = '') => `<div class="hbar"${title ? ` title="${esc(title)}"` : ''}><span>${esc(label)}</span><div class="track"><i style="width:${w}%;background:${c}"></i></div><span class="v">${v}</span></div>`;
   return { byN, byH, mxN, mxH, color, pct, bar, others, total };
 }
+/** Juegos de una franquicia, de más a menos horas (también los detallados dentro de Retro). */
+function sagaGames(name) {
+  const own = state.games.filter(g => saga(g) === name).map(g => ({ id: g.id, title: g.title, where: g.platform, h: g.hours || 0, img: g }));
+  const retro = (state.retro || []).flatMap(app => (app.games || []).filter(x => x.hours > 0 && saga({ title: x.title }) === name)
+    .map(x => ({ title: x.title, where: `${app.platform} · Retro`, h: x.hours, img: { cover_local: x.cover_preview || x.cover, cover_url: x.cover_url, title: x.title, platform: app.platform } })));
+  return [...own, ...retro].sort((a, b) => b.h - a.h || a.title.localeCompare(b.title, 'es'));
+}
+function sagaRanking(name) {
+  const list = sagaGames(name), c = sagaData().color[name], mx = Math.max(1, ...list.map(x => x.h));
+  const total = list.reduce((a, x) => a + x.h, 0), played = list.filter(x => x.h > 0).length;
+  return `<p class="hint">${list.length} ${list.length === 1 ? 'juego' : 'juegos'} · ${fmtH(total)} en total${played < list.length ? ` · ${list.length - played} sin horas apuntadas` : ''}</p>
+    <ol class="top-list sagas-top">${list.map(x => `<li ${x.id ? `data-id="${x.id}"` : ''}><img alt="" loading="lazy" ${coverSrc(x.img)}><span class="st"><span>${esc(x.title)} <small class="hint">${esc(x.where)}</small></span><span class="track"><i style="width:${x.h / mx * 100}%;background:${c}"></i></span></span><span class="h">${x.h > 0 ? `${fmtH(x.h)}<small>${Math.round(x.h / total * 100)}%</small>` : '—'}</span></li>`).join('')}</ol>`;
+}
+function wireSagas(body) {
+  const sel = body.querySelector('#sagaSel'), out = body.querySelector('#sagaRank');
+  if (!sel) return;
+  const show = () => {
+    out.innerHTML = sel.value ? sagaRanking(sel.value) : '';
+    wireCovers(out);
+    out.querySelectorAll('li[data-id]').forEach(li => li.onclick = () => openDetail(state.games.find(x => x.id === +li.dataset.id)));
+  };
+  sel.onchange = show;
+  body.querySelectorAll('[data-saga]').forEach(b => b.onclick = () => { sel.value = b.dataset.saga; show(); sel.scrollIntoView({ block: 'start', behavior: 'smooth' }); });
+}
 function topSagas() {
   const { byH, color, pct } = sagaData();
   const top = byH.slice(0, 8), mx = Math.max(1, ...top.map(r => r.h));
   if (!top.length) return '';
-  return `<h3>Franquicias más jugadas</h3><ol class="top-list sagas-top">${top.map(r => `<li><i class="saga-dot" style="background:${color[r.s]}"></i><span class="st">${esc(r.s)}<span class="track"><i style="width:${r.h / mx * 100}%;background:${color[r.s]}"></i></span></span><span class="h">${fmtH(r.h)}<small>${pct(r.h)}</small></span></li>`).join('')}</ol>`;
+  return `<h3>Franquicias más jugadas</h3><ol class="top-list sagas-top">${top.map(r => `<li data-saga="${esc(r.s)}" title="Ver sus juegos por horas"><i class="saga-dot" style="background:${color[r.s]}"></i><span class="st">${esc(r.s)}<span class="track"><i style="width:${r.h / mx * 100}%;background:${color[r.s]}"></i></span></span><span class="h">${fmtH(r.h)}<small>${pct(r.h)}</small></span></li>`).join('')}</ol>`;
 }
 function sagaStats() {
   // Diagrama de sectores (anillo) con las horas por saga, igual que el de "Por consola"
   const { byH, color, total } = sagaData();
   const TOP = 8;
-  const segsData = byH.slice(0, TOP).map(r => ({ label: r.s, h: r.h, c: color[r.s] }));
+  const segsData = byH.slice(0, TOP).map(r => ({ label: r.s, h: r.h, c: color[r.s], saga: true }));
   const restH = byH.slice(TOP).reduce((a, r) => a + r.h, 0);
   if (restH > 0) segsData.push({ label: 'Otras franquicias', h: restH, c: '#94a3b8' });
   const noSaga = total - byH.reduce((a, r) => a + r.h, 0);
@@ -1202,9 +1226,9 @@ function sagaStats() {
         <text x="90" y="86" text-anchor="middle" class="cons-total">${byH.length}</text>
         <text x="90" y="106" text-anchor="middle" class="cons-sub">franquicias</text>
       </svg>
-      <div class="cons-chips">${segsData.map(d => `<span title="${esc(fmtH(d.h))}"><i style="background:${d.c}"></i>${esc(d.label)} <b>${pct(d.h)}</b></span>`).join('')}</div>
+      <div class="cons-chips">${segsData.map(d => `<${d.saga ? `button data-saga="${esc(d.label)}"` : 'span'} title="${esc(fmtH(d.h))}"><i style="background:${d.c}"></i>${esc(d.label)} <b>${pct(d.h)}</b></${d.saga ? 'button' : 'span'}>`).join('')}</div>
     </div>
-    `;
+    ${byH.length ? `<div class="row saga-pick"><label for="sagaSel">Ver juegos de más a menos horas</label><select id="sagaSel"><option value="">Elige una franquicia…</option>${byH.map(r => `<option value="${esc(r.s)}">${esc(r.s)} (${fmtH(r.h)})</option>`).join('')}</select></div><div id="sagaRank"></div>` : ''}`;
 }
 
 function openStats() {
@@ -1250,7 +1274,8 @@ function openStats() {
         <h3>Por década</h3>${Object.entries(decades).sort().map(([d, n]) => `<div class="hbar"><span>${d}s</span><div class="track"><i style="width:${n / Math.max(...Object.values(decades)) * 100}%;background:var(--accent2)"></i></div><span class="v">${n}</span></div>`).join('')}
         ${topSagas()}</div>
     </div>`, { wide: true });
-  body.querySelectorAll('.top-list li').forEach(li => li.onclick = () => openDetail(state.games.find(x => x.id === +li.dataset.id)));
+  body.querySelectorAll('.top-list li[data-id]').forEach(li => li.onclick = () => openDetail(state.games.find(x => x.id === +li.dataset.id)));
+  wireSagas(body);
 }
 
 // ---------------------------------------------------------------- Al azar
