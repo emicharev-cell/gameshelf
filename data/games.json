@@ -5445,15 +5445,15 @@
    "hours": 0,
    "hours_source": "manual",
    "notes": null,
-   "cover_url": "https://upload.wikimedia.org/wikipedia/en/3/3e/Invizimals_Shadow_Zone.jpg",
-   "cover_local": "covers/183-myd02t03.jpg",
+   "cover_url": "https://emicharev-cell.github.io/gameshelf/covers/extra/invizimals-otra-dimension.jpg",
+   "cover_local": "covers/extra/invizimals-otra-dimension.jpg",
    "exophase_id": null,
    "last_played": null,
    "added_at": "2027-01-01 13:00:00",
    "updated_at": "2027-01-01 13:00:02",
    "release_eu": "2010-11-12",
    "alt_title": "Invizimals: Shadow Zone",
-   "cover_locked": false
+   "cover_locked": true
   },
   {
    "id": 184,
