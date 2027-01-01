@@ -1,7 +1,7 @@
 name: Lista de juegos
 on:
   schedule:
-    - cron: '23 4 * * 1'
+    - cron: '23 4 3 * *'
   workflow_dispatch:
 permissions:
   contents: write

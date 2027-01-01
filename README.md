@@ -74,7 +74,7 @@ Quien abre la web puede crear su propia estantería con solo poner su nombre. No
 - **Compartir:** un enlace `#s=…` lleva dentro una copia de la estantería. Las fotos subidas a mano no caben.
 - **Publicar (opcional):** abre un aviso en GitHub y `.github/workflows/publicar.yml` guarda `data/users/<usuario>.json`. Se ve en `#u=<usuario>`. Cada persona solo puede cambiar la suya. Para retirar una a mano, borra su archivo.
 - **Seguridad:** todo lo que viene de otra persona pasa por `js/sanitize.js`. No leas códigos ni archivos ajenos sin él: esta web guarda el token del dueño.
-- **Listas de juegos:** se renuevan cada semana con `.github/workflows/lista-juegos.yml` o con `node tools/build-gamelist.mjs` y `node tools/build-otherlist.mjs`.
+- **Listas de juegos:** se renuevan cada mes con `.github/workflows/lista-juegos.yml` o con `node tools/build-gamelist.mjs` y `node tools/build-otherlist.mjs`.
 
 ## Horas de juego
 

@@ -1,7 +1,7 @@
 // Crea data/gamelist.json: lista de juegos de Nintendo España para el buscador de la web.
 // La web no puede consultar el buscador de Nintendo directamente (no lo permite a otras páginas), así que se
 // prepara aquí un archivo con: título en español, título en inglés (si es distinto), consola, fecha en España e imagen.
-// Uso: node tools/build-gamelist.mjs     (lo ejecuta también la acción «Lista de juegos» una vez a la semana)
+// Uso: node tools/build-gamelist.mjs     (lo ejecuta también la acción «Lista de juegos» una vez al mes)
 import fs from 'node:fs';
 
 const OUT = new URL('../data/gamelist.json', import.meta.url);

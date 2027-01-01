@@ -1,6 +1,6 @@
 // Crea data/gamelist2.json: juegos de PlayStation, Xbox, PC, SEGA y los clásicos que faltan en la lista de Nintendo España.
 // Datos de Wikidata y carátula de Wikipedia, para que al añadir un juego baste con escribir su nombre.
-// Uso: node tools/build-otherlist.mjs     (lo ejecuta también la acción «Lista de juegos» una vez a la semana; tarda unos minutos)
+// Uso: node tools/build-otherlist.mjs     (lo ejecuta también la acción «Lista de juegos» una vez al mes; tarda unos minutos)
 import fs from 'node:fs';
 
 const OUT = new URL('../data/gamelist2.json', import.meta.url);
