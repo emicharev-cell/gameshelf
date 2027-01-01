@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2027-01-01T13:00:14.795Z",
+ "updated_at": "2027-01-01T13:01:16.341Z",
  "games": [
   {
    "id": 1,
@@ -5479,6 +5479,34 @@
    "last_played": null,
    "added_at": "2027-01-01 13:00:13",
    "updated_at": "2027-01-01 13:00:14",
+   "cover_locked": false
+  },
+  {
+   "id": 185,
+   "title": "InviZimals: Las Tribus Perdidas",
+   "platform": "PSP",
+   "year": 2011,
+   "genres": [
+    "Acción"
+   ],
+   "developer": "Novarama",
+   "publisher": "Sony Interactive Entertainment",
+   "format": "fisico",
+   "edition": null,
+   "region": null,
+   "status": "pendiente",
+   "rating": null,
+   "hours": 0,
+   "hours_source": "manual",
+   "notes": null,
+   "cover_url": "https://upload.wikimedia.org/wikipedia/en/e/e3/Invizimals_The_Lost_Tribes.jpg",
+   "cover_local": "covers/185-myd04duc.jpg",
+   "exophase_id": null,
+   "last_played": null,
+   "added_at": "2027-01-01 13:01:14",
+   "updated_at": "2027-01-01 13:01:16",
+   "release_eu": "2011-11-04",
+   "alt_title": "Invizimals: The Lost Tribes",
    "cover_locked": false
   }
  ],
