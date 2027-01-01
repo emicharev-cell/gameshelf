@@ -4,11 +4,18 @@
 //   de acceso fine-grained limitado a ESTE repositorio (permiso Contents: read & write).
 // · El token llega en el fragmento (#k=...) del QR: el fragmento nunca se envía a ningún servidor,
 //   se guarda en localStorage del dispositivo y se borra de la barra de direcciones.
+// · Tres modos (v2): 'host' = la estantería del dueño de la web (lo de arriba), 'mine' = la estantería de cualquier
+//   otra persona, guardada en SU navegador (store.js), y 'view' = la de un amigo, en solo lectura.
 // Expone api(url, {method, body}) con las mismas rutas que tenía el servidor Node, para que la UI no cambie.
-import { normalizePlatform, normTitle, bestMatch, round1, parseHours } from './util.js?v=202612312012';
-import { parseCSV, parseRetroArch, parseExophase } from './importers.js?v=202612312012';
-import { searchCovers } from './covers.js?v=202612312012';
-import { identifyItem, identifyShelf, setVisionKey, visionAvailable } from './vision.js?v=202612312012';
+import { normalizePlatform, normTitle, bestMatch, round1, parseHours } from './util.js?v=202701011157';
+import { parseCSV, parseRetroArch, parseExophase } from './importers.js?v=202701011157';
+import { searchCovers } from './covers.js?v=202701011157';
+import * as store from './store.js?v=202701011157';
+import { cleanCatalog, cleanAmiibo, cleanRetro, str } from './sanitize.js?v=202701011157';
+import { encode, decode } from './codec.js?v=202701011157';
+import { loadList } from './gamelist.js?v=202701011157';
+import { fetchExo, planSync, isRetroApp, retroApp } from './exophase.js?v=202701011157';
+import { identifyItem, identifyShelf, setVisionKey, visionAvailable } from './vision.js?v=202701011157';
 
 // ---------------------------------------------------------------- Configuración del repo
 const DEFAULT = { owner: 'emicharev-cell', repo: 'gameshelf', branch: 'main' };
@@ -30,6 +37,153 @@ let sha = null;
 
 const STATUSES = ['jugando', 'pendiente', 'completado', 'masterizado'];
 const FORMATS = ['fisico', 'digital', 'especial'];
+
+// ---------------------------------------------------------------- Modo
+export const HOST = { name: 'EmiChaRev', login: DEFAULT.owner, exo: [4497718] }; // dueño de la web
+let mode = 'host', profile = null, view = null;
+export const info = () => ({ mode, profile, view, owner: !!creds.gh });
+const canWrite = () => (mode === 'mine' ? !!profile : mode === 'host' && !!creds.gh && verified);
+const RO = () => err(mode === 'view' ? 'Estás viendo la estantería de otra persona.' : 'Modo solo lectura: escanea el QR de editor para hacer cambios.', 403);
+
+/** Decide qué estantería se abre según el enlace: #s=código, #u=usuario de GitHub, #host; sin nada, la tuya si la tienes. */
+export async function initMode() {
+  const h = location.hash;
+  const saved = await store.get('catalog').catch(() => null);
+  if (saved?.name) profile = saved;
+  let m;
+  if ((m = /^#s=(GS1[\w-]+)/.exec(h))) { mode = 'view'; view = { type: 'snap', code: m[1] }; }
+  else if ((m = /^#u=([A-Za-z0-9-]{1,39})$/.exec(h))) {
+    if (m[1].toLowerCase() === HOST.login.toLowerCase()) mode = 'host';
+    else { mode = 'view'; view = { type: 'pub', login: m[1] }; }
+  } else if (h === '#host' || creds.gh || !profile) mode = 'host';
+  else mode = 'mine';
+}
+
+/** Catálogo publicado por un usuario de GitHub (data/users/<usuario>.json). */
+export async function fetchPublished(login) {
+  const l = login.toLowerCase();
+  if (!/^[a-z0-9-]{1,39}$/.test(l)) throw err('Ese nombre de usuario no es válido.');
+  const r = await fetch(`https://raw.githubusercontent.com/${REPO.owner}/${REPO.repo}/${REPO.branch}/data/users/${l}.json`, { cache: 'no-cache' });
+  if (r.status === 404) throw err(`«${l}» no ha publicado su estantería.`, 404);
+  if (!r.ok) throw err('No pude cargar esa estantería. Prueba más tarde.');
+  const j = await r.json();
+  return { ...(await decode(j.code, { list: await loadList() })), type: 'pub', login: l };
+}
+export const readCode = async code => decode(code, { list: await loadList() });
+/** La estantería del dueño de la web, para verla o compararse con ella. */
+export async function fetchHost() {
+  const j = await (await fetch(`${DATA_PATH}?t=${Date.now()}`, { cache: 'no-store' })).json();
+  return { games: j.games || [], retro: j.retro || [], name: HOST.name, type: 'host' };
+}
+/** Tu propia estantería (o null si aún no tienes), estés donde estés. */
+export async function myCatalog() {
+  if (creds.gh) return mode === 'host' ? { games, retro, name: HOST.name } : fetchHost();
+  return profile ? { games: profile.games, retro: profile.retro, name: profile.name } : null;
+}
+
+// ---------------------------------------------------------------- Mi estantería (guardada en este navegador)
+const tabs = 'BroadcastChannel' in globalThis ? new BroadcastChannel('gameshelf') : null;
+if (tabs) tabs.onmessage = async e => {
+  // Otra pestaña ha guardado: nos quedamos con lo último para no pisarlo.
+  if (e.data !== 'catalog' || mode !== 'mine') return;
+  const c = await store.get('catalog'); if (!c) return;
+  profile = c; games = c.games; retro = c.retro || []; am = c.amiibo || am;
+  window.dispatchEvent(new CustomEvent('gs-games-changed'));
+};
+async function saveProfile(change = true) {
+  Object.assign(profile, { games, retro, amiibo: am, updated_at: new Date().toISOString() });
+  if (change) profile.changes = (profile.changes || 0) + 1;
+  await store.set('catalog', JSON.parse(JSON.stringify(profile, (k, v) => (k === 'cover_preview' ? undefined : v))));
+  tabs?.postMessage('catalog');
+}
+export async function createProfile(name, data = null) {
+  name = str(name, 30);
+  if (!name) throw err('Escribe un nombre para tu estantería.');
+  const c = data || {};
+  profile = { version: 1, name, created_at: new Date().toISOString(), exo: c.exo || { ids: [] }, games: c.games || [], retro: c.retro || [], amiibo: c.amiibo || { version: 1, items: {}, hidden_games: [] }, changes: 0, backup_at: null };
+  await store.set('catalog', profile);
+  tabs?.postMessage('catalog');
+  store.persist();
+}
+export async function setProfile(patch) { Object.assign(profile, patch); await store.set('catalog', profile); tabs?.postMessage('catalog'); }
+export const getFriends = async () => (await store.get('friends').catch(() => null)) || [];
+export const setFriends = list => store.set('friends', list);
+
+const myData = () => ({ name: profile.name, games: profile.games, retro: profile.retro, amiibo: profile.amiibo, exo: profile.exo });
+export async function shareCode({ notes = false, full = false } = {}) { return encode(myData(), { notes, full, list: await loadList() }); }
+export function backupFile() {
+  const blob = new Blob([JSON.stringify({ app: 'gameshelf', v: 2, exported_at: new Date().toISOString(), ...myData() })], { type: 'application/json' });
+  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `gameshelf-copia-${new Date().toISOString().slice(0, 10)}.json` });
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  return setProfile({ backup_at: new Date().toISOString(), changes: 0 });
+}
+export function readBackup(txt) {
+  let j; try { j = JSON.parse(txt); } catch { throw err('Ese archivo no es una copia de GameShelf.'); }
+  if (!Array.isArray(j?.games)) throw err('Ese archivo no es una copia de GameShelf.');
+  const ids = (Array.isArray(j.exo?.ids) ? j.exo.ids : []).map(Number).filter(n => Number.isSafeInteger(n) && n > 0).slice(0, 12);
+  return { name: str(j.name, 30) || 'Mi estantería', ...cleanCatalog(j, { own: true }), amiibo: cleanAmiibo(j.amiibo), exo: { ids } };
+}
+
+// ---------------------------------------------------------------- Exophase desde la propia web
+export const exoIds = () => (mode === 'mine' ? profile?.exo?.ids || [] : canWrite() ? HOST.exo : []);
+/** Lee Exophase y actualiza horas. Devuelve { updated, missing } (missing = juegos que no están en la estantería). */
+export async function syncExophase(ids = exoIds(), onPage) {
+  if (!canWrite()) throw RO();
+  const all = new Map();
+  for (const id of ids) for (const e of await fetchExo(id, n => onPage?.(all.size + n))) { const o = all.get(e.id); if (!o || (e.complete && !o.complete)) all.set(e.id, e); }
+  const exo = [...all.values()];
+  if (!exo.length) throw err('Exophase no ha devuelto ningún juego. ¿Está tu perfil en público?');
+  if (mode === 'mine') {
+    // Las apps de Nintendo Switch Online van a la sección Retro: suman horas, pero no son juegos.
+    for (const e of exo) {
+      const app = isRetroApp(e.title) && retroApp(e.title);
+      if (!app) continue;
+      let r = retro.find(x => x.id === app.id);
+      if (!r) retro.push(r = { ...cleanRetro([{ ...app }])[0], exophase_titles: [] });
+      if (!r.exophase_titles.includes(e.title)) r.exophase_titles.push(e.title);
+    }
+  }
+  const plan = planSync(games, retro, exo);
+  for (const u of plan.updates) update(u.id, u.set);
+  for (const u of plan.retroUpdates) { Object.assign(retro.find(r => r.id === u.id), u.set); retroDirty = true; }
+  if (mode === 'mine') { profile.exo = { ids, last: new Date().toISOString() }; await saveProfile(false); }
+  else if (plan.updates.length || plan.retroUpdates.length) await saveNow('horas de Exophase');
+  const real = plan.updates.filter(u => 'hours' in u.set || 'status' in u.set);
+  return { updated: real.length, retro: plan.retroUpdates.length, missing: plan.missing.filter(e => !isRetroApp(e.title)), total: exo.length };
+}
+/** Añade juegos de Exophase a la estantería, con el nombre español, la fecha y la carátula si están en la lista de Nintendo. */
+export async function importExo(items) {
+  if (!canWrite()) throw RO();
+  const list = await loadList().catch(() => null);
+  let n = 0;
+  for (const e of items) {
+    const platform = e.platform || e.platforms[0];
+    const ref = list?.find(e.title.replace(/\s*\(Spanish Ver\.\)/i, '').replace(/ Version$/i, ''), platform) || list?.find(e.title.replace(/\s*\(Spanish Ver\.\)/i, ''), platform);
+    const title = ref?.title || e.title;
+    if (findDuplicate(title, platform)?.kind === 'exact') continue;
+    create({
+      title, alt_title: e.title, platform, hours: e.hours, hours_source: 'exophase', format: 'digital', last_played: e.last_played,
+      status: e.percent >= 100 ? 'masterizado' : e.complete ? 'completado' : e.hours >= 1 ? 'jugando' : 'pendiente',
+      exophase_id: e.id, exophase_title: e.title, in_exophase: true, nid: ref?.nid || null, cover_url: ref?.cover || null, release_eu: ref?.date || undefined, publisher: ref?.publisher || null, developer: ref?.developer || null,
+    });
+    n++;
+  }
+  if (n) await saveNow(`añadidos ${n} juegos de Exophase`);
+  return n;
+}
+/** Busca en Wikipedia las carátulas que faltan, poco a poco y una sola vez por juego. */
+export async function fillCovers(max = 40) {
+  const todo = mode === 'mine' ? games.filter(g => !g.cover_url && !g.cover_local && !g.cover_tried).slice(0, max) : [];
+  for (const g of todo) {
+    let found;
+    try { found = await searchCovers(g.title, g.platform); } catch { break; }
+    if (found.failed && !found.length) break; // sin conexión o Wikipedia pide calma: otro día
+    const best = found.find(c => c.score >= 0.75);
+    if (get(g.id) === g && !g.cover_url && !g.cover_local) update(g.id, { cover_tried: true, ...(best ? { cover_url: best.cover } : {}) });
+    await new Promise(r => setTimeout(r, 400));
+  }
+  if (todo.length) { await saveProfile(false); window.dispatchEvent(new CustomEvent('gs-games-changed')); }
+}
 
 // ---------------------------------------------------------------- Utilidades
 const err = (message, status = 400, extra = {}) => Object.assign(new Error(message), { status, data: extra }, extra);
@@ -124,6 +278,16 @@ export const publicUrl = () => (location.hostname.endsWith('github.io') ? `${loc
 
 // ---------------------------------------------------------------- Carga / guardado
 export async function load() {
+  if (mode === 'mine') {
+    games = profile.games; retro = profile.retro ||= []; am = profile.amiibo || am;
+    return games;
+  }
+  if (mode === 'view') {
+    const c = view.type === 'pub' ? await fetchPublished(view.login) : await readCode(view.code);
+    view = { ...view, ...c };
+    games = c.games; retro = c.retro;
+    return games;
+  }
   if (creds.gh) {
     try {
       const f = await gh(`/contents/${DATA_PATH}?ref=${REPO.branch}`);
@@ -191,11 +355,17 @@ function scheduleSave(msg) {
   pendingMsg.add(msg);
   onSaveState('pending');
   clearTimeout(saveTimer);
-  saveTimer = setTimeout(() => { saving = saving.then(flush).catch(() => {}); }, 1200);
+  saveTimer = setTimeout(() => { saving = saving.then(flush).catch(() => {}); }, mode === 'mine' ? 150 : 1200);
   return saving;
 }
 
 async function flush() {
+  if (mode === 'mine') {
+    pendingMsg.clear(); dirty.clear(); created.clear(); deleted.clear(); retroDirty = false;
+    try { await saveProfile(); onSaveState('saved'); }
+    catch (e) { onSaveState('error', e.message); throw e; }
+    return;
+  }
   const msgs = [...pendingMsg]; pendingMsg.clear();
   const message = msgs.length === 1 ? msgs[0] : `${msgs.length} cambios: ${msgs.slice(0, 3).join(' · ')}${msgs.length > 3 ? '…' : ''}`;
   const body = () => ({
@@ -247,6 +417,7 @@ export async function loadAmiibo() {
     const [cat] = await Promise.all([
       fetch('data/amiibo.json', { cache: 'no-cache' }).then(r => r.json()),
       (async () => {
+        if (mode !== 'host') { if (mode === 'view') am = { version: 1, items: {}, hidden_games: [] }; am.items ||= {}; am.hidden_games ||= []; return; }
         try {
           if (creds.gh && verified) {
             const f = await gh(`/contents/${AM_PATH}?ref=${REPO.branch}`);
@@ -266,7 +437,7 @@ export async function loadAmiibo() {
 }
 export const amiiboState = () => am;
 
-const amEditorCheck = () => { if (!(creds.gh && verified)) throw err('Modo solo lectura: escanea el QR de editor para hacer cambios.', 403); };
+const amEditorCheck = () => { if (!canWrite()) throw RO(); };
 export function setAmiibo(id, patch) {
   amEditorCheck();
   const it = { ...(am.items[id] || {}), ...patch };
@@ -289,6 +460,7 @@ function scheduleAmiibo() {
 async function flushAmiibo() {
   const keys = new Set(amDirty); amDirty.clear();
   if (!keys.size) return;
+  if (mode === 'mine') { try { await saveProfile(); onSaveState('saved'); } catch (e) { onSaveState('error', e.message); } return; }
   const body = () => ({ message: `GameShelf: amiibo (${keys.size} ${keys.size === 1 ? 'cambio' : 'cambios'})`, content: b64encode(JSON.stringify(am, null, 1)), branch: REPO.branch, ...(amSha ? { sha: amSha } : {}) });
   onSaveState('saving');
   try {
@@ -321,7 +493,7 @@ async function flushAmiibo() {
 // ---------------------------------------------------------------- Modelo
 function clean(input) {
   const out = {};
-  const F = ['cover_locked', 'title', 'platform', 'year', 'release_eu', 'genres', 'developer', 'publisher', 'format', 'edition', 'region', 'status', 'rating', 'hours', 'hours_source', 'notes', 'cover_url', 'cover_local', 'exophase_id', 'last_played', 'added_at'];
+  const F = ['cover_locked', 'title', 'platform', 'year', 'release_eu', 'genres', 'developer', 'publisher', 'format', 'edition', 'region', 'status', 'rating', 'hours', 'hours_source', 'notes', 'cover_url', 'cover_local', 'exophase_id', 'last_played', 'added_at', 'alt_title', 'nid', 'in_exophase', 'exophase_title', 'cover_tried'];
   for (const f of F) if (input[f] !== undefined) out[f] = input[f];
   if (out.title !== undefined) out.title = String(out.title).trim();
   if (out.platform !== undefined) out.platform = normalizePlatform(out.platform);
@@ -334,6 +506,13 @@ function clean(input) {
   if (out.format !== undefined && !FORMATS.includes(out.format)) out.format = 'fisico';
   for (const k of ['developer', 'publisher', 'edition', 'region', 'notes', 'cover_url']) if (out[k] != null) out[k] = String(out[k]).trim() || null;
   return out;
+}
+
+/** Guarda una imagen: en el repositorio (dueño) o dentro del propio catálogo (los demás). Devuelve su ruta. */
+async function putImage(path, b64, type, message) {
+  if (mode === 'mine') return `data:image/${type === 'jpg' ? 'jpeg' : type};base64,${b64}`;
+  await gh(`/contents/${path}`, { method: 'PUT', body: { message, content: b64, branch: REPO.branch } });
+  return path;
 }
 
 const get = id => games.find(g => g.id === id) || null;
@@ -376,7 +555,8 @@ async function setCover(id, url, { lock = true } = {}) {
   const g = get(id);
   if (!g) throw err('No encontrado', 404);
   let blob = null, type = '';
-  if (url) {
+  if (url && !/^https:\/\//i.test(url)) throw err('La dirección de la imagen tiene que empezar por https://');
+  if (url && mode !== 'mine') {
     try { // muchas webs no dejan descargar sus imágenes desde otra página (CORS): entonces se guarda solo la URL
       const r = await fetch(url);
       type = r.headers.get('content-type') || '';
@@ -401,8 +581,8 @@ async function uploadCover(id, dataUrl) {
   const m = /^data:image\/(jpeg|png|webp);base64,(.+)$/.exec(dataUrl || '');
   if (!m) throw err('Imagen no válida');
   const path = `covers/${id}-user-${Date.now().toString(36)}.${m[1] === 'jpeg' ? 'jpg' : m[1]}`;
-  await gh(`/contents/${path}`, { method: 'PUT', body: { message: `GameShelf: carátula de ${g.title} (subida)`, content: m[2], branch: REPO.branch } });
-  update(id, { cover_url: null, cover_local: path, cover_locked: true });
+  const saved = await putImage(path, m[2], m[1] === 'jpeg' ? 'jpg' : m[1], `GameShelf: carátula de ${g.title} (subida)`);
+  update(id, { cover_url: null, cover_local: saved, cover_locked: true });
   await saveNow(`carátula de ${g.title}`);
   return g;
 }
@@ -452,9 +632,9 @@ export async function api(url, { method = 'GET', body = {} } = {}) {
   const idm = p.match(/^\/api\/games\/(\d+)/);
   const id = idm ? +idm[1] : null;
   const write = method !== 'GET' && !/^\/api\/import\/preview$/.test(p);
-  if (write && !(creds.gh && verified)) throw err('Modo solo lectura: escanea el QR de editor para hacer cambios.', 403);
+  if (write && !canWrite()) throw RO();
 
-  if (p === '/api/me') return { editor: !!(creds.gh && verified), vision: visionAvailable(), igdb: false, steamgriddb: false, repo: REPO };
+  if (p === '/api/me') return { editor: canWrite(), mode, vision: visionAvailable(), igdb: false, steamgriddb: false, repo: REPO };
   if (p === '/api/games' && method === 'GET') return games;
   if (p === '/api/retro' && method === 'GET') return retro;
   const rm = p.match(/^\/api\/retro\/([\w-]+)\/games(?:\/(\d+))?(\/cover)?$/);
@@ -468,8 +648,7 @@ export async function api(url, { method = 'GET', body = {} } = {}) {
       const m = /^data:image\/(jpeg|png|webp);base64,(.+)$/.exec(body.image || '');
       if (!m) throw err('Imagen no válida');
       const path = `covers/retro/${emu.id}-${Date.now().toString(36)}.${m[1] === 'jpeg' ? 'jpg' : m[1]}`;
-      await gh(`/contents/${path}`, { method: 'PUT', body: { message: `GameShelf: imagen de ${emu.games[idx].title}`, content: m[2], branch: REPO.branch } });
-      emu.games[idx].cover = path;
+      emu.games[idx].cover = await putImage(path, m[2], m[1] === 'jpeg' ? 'jpg' : m[1], `GameShelf: imagen de ${emu.games[idx].title}`);
       emu.games[idx].cover_preview = body.image; // solo en memoria (no se guarda): se ve al instante hasta que Pages publique la copia
     } else if (method === 'POST' && idx === null) {
       const title = String(body.title || '').trim();
@@ -479,7 +658,8 @@ export async function api(url, { method = 'GET', body = {} } = {}) {
         const found = await searchCovers(title, emu.platform);
         // la mejor coincidencia; si el título está en español y nada supera el umbral, el primer resultado de la búsqueda
         const best = found.find(c => c.score >= 0.6) || found[0];
-        if (best) {
+        if (best && mode === 'mine') game.cover_url = best.thumb || best.cover;
+        else if (best) {
           const r = await fetch(best.thumb || best.cover);
           const type = r.headers.get('content-type') || '';
           if (r.ok && type.startsWith('image/')) {
@@ -509,7 +689,7 @@ export async function api(url, { method = 'GET', body = {} } = {}) {
     const dup = findDuplicate(input.title, input.platform);
     if (dup?.kind === 'exact' && !force) throw err('Ya está en tu catálogo', 409, { duplicate: dup });
     const g = create(input);
-    if (input.cover_url) await setCover(g.id, input.cover_url);
+    if (input.cover_url) await setCover(g.id, input.cover_url, { lock: !input.nid });
     else { scheduleSave(`añadido ${g.title}`); autoCovers([g]); }
     return g;
   }

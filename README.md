@@ -64,6 +64,18 @@ Abre http://localhost:8000. El modo editor guarda igualmente en el repositorio d
 - **Horas:** −1h / +1h / ⟳ estado en cada tarjeta; +½ / +1 / +5 / fijar en la ficha; **editor rápido** en tabla.
 - **Estadísticas**, **🎲 Elige al azar** (con filtros y animación), tema claro/oscuro y barra inferior en el móvil.
 
+## Estanterías de otras personas (2.0)
+
+Quien abre la web puede crear su propia estantería con solo poner su nombre. No hay cuentas ni servidor.
+
+- **Dónde se guarda:** en su navegador (IndexedDB). Puede descargar una copia y recuperarla en otro dispositivo.
+- **Añadir juegos:** buscador sobre `data/gamelist.json` (lista de Nintendo España) y Wikipedia para otras consolas.
+- **Exophase:** pega el enlace de un juego de su perfil (acaba en `#número`) y las horas se leen desde la propia web. Es una API no oficial: si cambia, quedan el marcador, el CSV y la entrada a mano.
+- **Compartir:** un enlace `#s=…` lleva dentro una copia de la estantería. Las fotos subidas a mano no caben.
+- **Publicar (opcional):** abre un aviso en GitHub y `.github/workflows/publicar.yml` guarda `data/users/<usuario>.json`. Se ve en `#u=<usuario>`. Cada persona solo puede cambiar la suya. Para retirar una a mano, borra su archivo.
+- **Seguridad:** todo lo que viene de otra persona pasa por `js/sanitize.js`. No leas códigos ni archivos ajenos sin él: esta web guarda el token del dueño.
+- **Lista de juegos:** se renueva cada mes con `.github/workflows/lista-juegos.yml` o con `node tools/build-gamelist.mjs`.
+
 ## Horas de juego
 
 ### Exophase

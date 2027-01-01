@@ -1,9 +1,10 @@
 // GameShelf — frontend (vanilla JS, sin build).
-import { esc, toast, fileToDataUrl, debounce } from './lib.js?v=202612312012';
-import { api, load, claimFromHash, saveCreds, clearCreds, getCreds, hasCreds, editorLink, publicUrl, exportJSON, setSaveListener, checkWrite, REPO } from './backend.js?v=202612312012';
-import { PLAT, platStyle, coverSrc, fallbackCover, wireCovers } from './platforms.js?v=202612312012';
-import { renderAmiibo } from './amiibo.js?v=202612312012';
-import { parseHours } from './util.js?v=202612312012';
+import { esc, toast, fileToDataUrl, debounce } from './lib.js?v=202701011157';
+import { api, load, claimFromHash, saveCreds, clearCreds, getCreds, hasCreds, editorLink, publicUrl, exportJSON, setSaveListener, checkWrite, REPO, initMode, info } from './backend.js?v=202701011157';
+import { PLAT, platStyle, coverSrc, fallbackCover, wireCovers } from './platforms.js?v=202701011157';
+import { renderAmiibo } from './amiibo.js?v=202701011157';
+import * as social from './social.js?v=202701011157';
+import { parseHours } from './util.js?v=202701011157';
 
 // ---------------------------------------------------------------- Estado
 const STATUS = {
@@ -136,15 +137,24 @@ async function boot() {
     try { await claimFromHash(); toast('✏️ Modo editor activado en este dispositivo', 'ok'); }
     catch (e) { toast(e.message, 'err'); }
   }
-  await load();
+  await initMode();
+  let broken = null;
+  try { await load(); } catch (e) { if (info().mode !== 'view') throw e; broken = e; }
   state.me = await api('/api/me');
   state.games = await api('/api/games');
   state.retro = await api('/api/retro');
   setupUI();
   applyMode();
   render();
+  // Los enlaces de amigos van tras la #: al cambiarla se abre la otra estantería desde cero
+  window.addEventListener('hashchange', () => { if (/^#(s=|u=|host|k=)/.test(location.hash)) location.reload(); });
+  social.setup({
+    openModal, closeModal, openGameForm, openImport, openDetail, fmtH, statuses: STATUS, formats: FORMAT,
+    refresh: async () => { state.games = await api('/api/games'); state.retro = await api('/api/retro'); render(true); },
+  });
+  if (broken) openModal(`<h2>No pude abrir esta estantería</h2><div class="callout bad">${esc(broken.message)}</div>`);
   if (hasCreds() && !state.me.editor) toast('Tu token de GitHub ya no es válido: vuelve a configurarlo en 🔑', 'err');
-  if (state.me.editor) checkWrite().catch(e => {
+  if (state.me.editor && info().mode === 'host') checkWrite().catch(e => {
     const b = $('#modeBadge');
     b.textContent = 'Editor · sin permiso para guardar';
     b.classList.remove('editor');
@@ -157,6 +167,7 @@ async function boot() {
   window.addEventListener('gs-games-changed', async () => { state.games = await api('/api/games'); state.retro = await api('/api/retro'); render(true); });
   setSaveListener((st, msg) => {
     if (!editor()) return;
+    if (info().mode === 'mine') { if (st === 'error') toast('No se pudo guardar: ' + msg, 'err'); return; }
     $('#modeBadge').textContent = {
       pending: 'Editor · cambios sin guardar…', saving: 'Editor · guardando en GitHub…', saved: 'Editor · guardado ✓', error: 'Editor · error al guardar',
     }[st];
@@ -178,14 +189,18 @@ function applyShape() {
 function applyMode() {
   document.body.classList.toggle('is-editor', editor());
   const b = $('#modeBadge');
-  b.textContent = state.me.editor ? (state.guestPreview ? 'Vista previa invitado' : 'Modo editor') : 'Invitado · solo lectura';
+  const { mode, profile, view } = info();
+  document.body.classList.toggle('is-mine', mode === 'mine');
+  document.body.classList.toggle('is-host', mode === 'host');
+  b.textContent = mode === 'mine' ? `La estantería de ${profile.name}` : mode === 'view' ? `De ${view.name || 'un amigo'} · solo lectura`
+    : state.me.editor ? (state.guestPreview ? 'Vista previa invitado' : 'Modo editor') : 'Invitado · solo lectura';
   b.classList.toggle('editor', editor());
   // El botón de vista previa debe seguir visible en modo invitado-preview para poder volver.
   $('#btnGuestView').classList.remove('editor-only');
-  $('#btnGuestView').hidden = !state.me.editor;
+  $('#btnGuestView').hidden = !state.me.editor || mode !== 'host';
   $('#btnGuestView').textContent = state.guestPreview ? '✏️' : '👁';
   $('#btnGuestView').title = state.guestPreview ? 'Volver a modo editor' : 'Ver como invitado';
-  $('#btnLogin').hidden = state.me.editor;
+  $('#btnLogin').hidden = state.me.editor || mode !== 'host' || !!profile;
 }
 
 // ---------------------------------------------------------------- UI fija
@@ -207,12 +222,13 @@ function setupUI() {
   $('#btnStats').onclick = () => openStats();
   $('#btnQR').onclick = () => openQR('editor');
   $('#btnLogin').onclick = () => openSetup();
-  $('#btnImport').onclick = $('#mbHours').onclick = () => openImport();
+  $('#btnImport').onclick = $('#mbHours').onclick = () => social.openExo();
   $('#btnAdd').onclick = e => { e.stopPropagation(); $('#addMenu').classList.toggle('open'); };
   document.addEventListener('click', () => $('#addMenu').classList.remove('open'));
+  if (info().mode === 'mine') $('#btnAdd').onclick = () => social.openSearchAdd();
   document.querySelectorAll('[data-add]').forEach(b => b.onclick = () => {
     $('#addMenu').classList.remove('open');
-    ({ photo: openAddPhoto, shelf: openShelfScan, manual: () => openGameForm() })[b.dataset.add]();
+    ({ search: social.openSearchAdd, photo: openAddPhoto, shelf: openShelfScan, manual: () => openGameForm() })[b.dataset.add]();
   });
   document.addEventListener('keydown', e => {
     if (e.target.matches('input, textarea, select') || $('#modal').open) return;
@@ -257,6 +273,12 @@ function render(soft = false) {
   const list = sorted(filtered());
   $('#resultCount').textContent = `${list.length} de ${state.games.length} juegos`;
   $('#empty').hidden = list.length > 0;
+  $('#empty').innerHTML = state.games.length ? 'No hay juegos que coincidan. ¿Pruebas a quitar algún filtro?'
+    : info().mode === 'mine' ? '<b>Tu estantería está vacía.</b><br>Busca tu primer juego o importa los de Exophase.<br><br><button class="btn primary" data-e="add">＋ Añadir juegos</button> <button class="btn" data-e="exo">🏆 Conectar Exophase</button>' : 'Aquí todavía no hay juegos.';
+  $('#empty').onclick = e => { const k = e.target.dataset.e; if (k === 'add') social.openSearchAdd(); if (k === 'exo') social.openExo(); };
+  $('#viewSeg [data-view=retro]').hidden = info().mode !== 'host' && !(state.retro || []).length;
+  $('#viewSeg [data-view=amiibo]').hidden = info().mode === 'view';
+  if ($(`#viewSeg [data-view=${state.view}]`)?.hidden) { state.view = 'grid'; return render(soft); }
   const root = $('#catalog');
   const scroll = window.scrollY;
   document.body.classList.toggle('view-retro', ['retro', 'consoles', 'amiibo'].includes(state.view));
@@ -683,10 +705,10 @@ async function openCoverPicker(g) {
   };
   const saveWith = async (path, payload) => {
     const box = body.querySelector('#cpRes');
-    box.innerHTML = '<div class="loading"><span class="spinner"></span> Guardando carátula en GitHub…</div>';
+    box.innerHTML = '<div class="loading"><span class="spinner"></span> Guardando carátula…</div>';
     try {
       const u = await api(`/api/games/${g.id}/${path}`, { method: 'POST', body: payload });
-      replaceGame(u); toast('Carátula actualizada (la web pública la mostrará en ~1 min)', 'ok'); openDetail(u);
+      replaceGame(u); toast(info().mode === 'mine' ? 'Carátula cambiada' : 'Carátula actualizada (la web pública la mostrará en ~1 min)', 'ok'); openDetail(u);
     } catch (e) {
       box.innerHTML = `<div class="callout" style="border-left-color:var(--bad)">❌ No se pudo guardar: ${esc(e.message)}</div>`;
       toast('No se pudo guardar la carátula', 'err');
@@ -734,7 +756,7 @@ function openGameForm(g = null, { covers = null, duplicate = null } = {}) {
     <h3>Carátula</h3>
     <div class="row" style="margin-bottom:10px"><button class="btn sm" id="fSearchCovers">🔎 Buscar carátulas</button>${isNew && state.me.igdb ? '<button class="btn sm" id="fAuto">✨ Autocompletar datos (IGDB)</button>' : ''}<small style="color:var(--muted)">Si no eliges ninguna, se busca automáticamente.</small></div>
     <div id="fCovers"></div>
-    <div class="row end" style="margin-top:18px"><button class="btn ghost" data-close>Cancelar</button><button class="btn primary" id="fSave">${isNew ? 'Añadir al catálogo' : 'Guardar cambios'}</button></div>`, { wide: true });
+    <div class="row end" style="margin-top:18px"><button class="btn ghost" data-close>Cancelar</button><button class="btn primary" id="fSave">${isNew ? 'Añadir a la estantería' : 'Guardar cambios'}</button></div>`, { wide: true });
   let chosen = g?.cover_url || null;
   const showCovers = list => {
     const box = body.querySelector('#fCovers');
@@ -1192,6 +1214,7 @@ function openStats() {
   const byPlat = {};
   for (const x of g) { const p = (byPlat[x.platform] ||= { n: 0, h: 0 }); p.n++; p.h += x.hours || 0; }
   const plats = Object.entries(byPlat).sort((a, b) => b[1].n - a[1].n);
+  if (!g.length) return toast('Añade algún juego para ver tus estadísticas');
   const maxN = Math.max(...plats.map(p => p[1].n));
   const maxH = Math.max(...plats.map(p => p[1].h), 1);
   const top = [...g].sort((a, b) => b.hours - a.hours).slice(0, 12);

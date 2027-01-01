@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=202612312012">
+  <link rel="stylesheet" href="css/styles.css?v=202701011157">
 </head>
 <body>
   <header class="topbar">
@@ -28,20 +28,26 @@
       <button class="btn ghost" id="btnRandom" title="Elige un juego al azar (R)">🎲 <span class="lbl">Al azar</span></button>
       <button class="btn ghost" id="btnStats" title="Estadísticas">📊 <span class="lbl">Stats</span></button>
       <button class="btn ghost editor-only" id="btnImport" title="Importar / editar horas">⏱ <span class="lbl">Horas</span></button>
-      <button class="btn ghost editor-only" id="btnQR" title="Código QR de acceso">▣ <span class="lbl">QR</span></button>
+      <button class="btn ghost" data-social="friends" title="Amigos">👥 <span class="lbl">Amigos</span></button>
+      <button class="btn ghost mine-only" data-social="share" title="Compartir y copia de seguridad">🔗 <span class="lbl">Compartir</span></button>
+      <button class="btn ghost editor-only host-only" id="btnQR" title="Código QR de acceso">▣ <span class="lbl">QR</span></button>
       <div class="menu editor-only">
-        <button class="btn primary" id="btnAdd">＋ <span class="lbl">Añadir</span></button>
+        <button class="btn primary" id="btnAdd" title="Añadir juegos">＋ <span class="lbl">Añadir</span></button>
         <div class="menu-pop" id="addMenu">
+          <button data-add="search">🔎 <b>Buscar juegos</b><small>Nintendo España y Wikipedia, sin Claude</small></button>
           <button data-add="photo">📷 <b>Foto de un juego</b><small>Carátula, lomo, cartucho o disco</small></button>
           <button data-add="shelf">📚 <b>Escanear estantería</b><small>Detecta varios juegos por sus lomos</small></button>
           <button data-add="manual">✍️ <b>A mano</b><small>Con búsqueda de carátula</small></button>
         </div>
       </div>
       <button class="btn ghost" id="btnLogin" title="Entrar como editor" hidden>🔑 <span class="lbl">Editor</span></button>
+      <button class="btn icon" data-social="help" title="Cómo funciona">❓</button>
       <button class="btn icon" id="btnTheme" title="Cambiar tema">◐</button>
       <button class="btn icon editor-only" id="btnGuestView" title="Ver como invitado">👁</button>
     </nav>
   </header>
+
+  <div class="banner" id="banner" hidden></div>
 
   <section class="statstrip" id="statstrip"></section>
 
@@ -78,8 +84,11 @@
   <p class="empty" id="empty" hidden>No hay juegos que coincidan. ¿Pruebas a quitar algún filtro?</p>
 
   <nav class="mobilebar editor-only">
-    <button data-add="photo">📷<span>Foto</span></button>
-    <button data-add="shelf">📚<span>Estantería</span></button>
+    <button data-add="search">🔎<span>Añadir</span></button>
+    <button data-add="photo" class="host-only">📷<span>Foto</span></button>
+    <button data-add="shelf" class="host-only">📚<span>Estantería</span></button>
+    <button data-social="friends" class="mine-only">👥<span>Amigos</span></button>
+    <button data-social="share" class="mine-only">🔗<span>Compartir</span></button>
     <button id="mbHours">⏱<span>Horas</span></button>
     <button id="mbRandom">🎲<span>Azar</span></button>
   </nav>
@@ -87,7 +96,7 @@
   <dialog id="modal"><div class="modal-inner" id="modalBody"></div></dialog>
   <div class="toasts" id="toasts"></div>
 
-  <script>window.APP_VERSION = '202612312012';</script>
-  <script type="module" src="js/app.js?v=202612312012"></script>
+  <script>window.APP_VERSION = '202701011157';</script>
+  <script type="module" src="js/app.js?v=202701011157"></script>
 </body>
 </html>
