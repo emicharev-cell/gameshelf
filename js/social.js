@@ -1,13 +1,13 @@
 // Interfaz de la v2: crear tu estantería, buscador de juegos, Exophase, amigos, compartir, copia y ayuda.
-import { esc, toast, debounce, fileToDataUrl } from './lib.js?v=202701011157';
-import { PLAT, platStyle, coverSrc, wireCovers } from './platforms.js?v=202701011157';
-import { normTitle } from './util.js?v=202701011157';
-import { loadList } from './gamelist.js?v=202701011157';
-import { parseExoLink, resolveExo } from './exophase.js?v=202701011157';
+import { esc, toast, debounce, fileToDataUrl } from './lib.js?v=202701011204';
+import { PLAT, platStyle, coverSrc, wireCovers } from './platforms.js?v=202701011204';
+import { normTitle } from './util.js?v=202701011204';
+import { loadList } from './gamelist.js?v=202701011204';
+import { parseExoLink, resolveExo } from './exophase.js?v=202701011204';
 import {
   api, info, HOST, REPO, publicUrl, createProfile, setProfile, getFriends, setFriends, fetchPublished, fetchHost, readCode, myCatalog,
   shareCode, backupFile, readBackup, exoIds, syncExophase, importExo, fillCovers,
-} from './backend.js?v=202701011157';
+} from './backend.js?v=202701011204';
 
 let ui; // { openModal, closeModal, refresh, openGameForm, openImport, openDetail, fmtH, statuses, formats, qrDataUrl }
 const $ = s => document.querySelector(s);
@@ -253,7 +253,7 @@ export async function openFriends() {
       <div class="row"><button class="btn sm primary" data-a="open">Ver estantería</button>${can ? '<button class="btn sm" data-a="cmp">⚖️ Comparar</button>' : ''}${f.type === 'host' ? '' : '<button class="btn sm ghost danger" data-a="del" title="Quitar de amigos">✕</button>'}</div></div>`).join('') || '<p class="empty">Aún no tienes amigos guardados.</p>'}</div>
     <h3>Añadir a alguien</h3>
     <div class="row"><input type="text" id="frQ" placeholder="Pega su enlace o su usuario de GitHub" style="flex:1;min-width:200px"><button class="btn primary" id="frAdd">Añadir</button></div>
-    <p class="hint">Pídele que pulse 🔗 Compartir en su estantería y te mande el enlace.${profile && !owner ? ' ¿Quieres mandarle la tuya? <button class="linkbtn" id="frShare">Compartir la mía</button>' : ''}</p>`, { wide: true });
+    <p class="hint">Pídele que pulse 🔗 Compartir en su estantería y te mande el enlace.${profile || owner ? ' ¿Quieres mandarle la tuya? <button class="linkbtn" id="frShare">Compartir la mía</button>' : ''}</p>`, { wide: true });
   body.querySelector('#frShare')?.addEventListener('click', openShare);
   body.querySelectorAll('[data-f]').forEach(el => {
     const f = list[+el.dataset.f];
@@ -314,8 +314,23 @@ async function openCompare(other) {
 const ISSUE = `https://github.com/${REPO.owner}/${REPO.repo}/issues/new`;
 const PUB = '[GameShelf] Publicar mi estantería', UNPUB = '[GameShelf] Retirar mi estantería';
 
+/** El dueño de la web comparte la dirección normal: solo lectura, sin su token. */
+async function openInvite() {
+  const url = publicUrl(), qr = await ui.qrDataUrl(url);
+  const text = '¡Mira mi estantería de juegos! Puedes crearte la tuya gratis y sin registrarte.';
+  const body = ui.openModal(`<h2>🔗 Compartir con amigos</h2>
+    <p class="lead">Con este enlace ven tu estantería, sin poder cambiar nada, y pueden crear la suya con <b>✨ Crear la mía</b>.</p>
+    <div class="qr-wrap"><img src="${qr}" alt="Código QR para tus amigos"><div><div class="url-box">${esc(url)}</div>
+      <div class="row" style="margin-top:12px"><button class="btn primary" id="ivCopy">📋 Copiar enlace</button>${navigator.share ? '<button class="btn" id="ivSend">📤 Enviar…</button>' : ''}</div>
+      <p class="hint">Para ver la suya, pídeles que pulsen 🔗 Compartir en su estantería y te manden el enlace. Lo añades en 👥 Amigos.</p></div></div>
+    <div class="callout">No les mandes el QR de <b>editor</b> del botón ▣ QR: ese permite cambiar tu catálogo.</div>`);
+  body.querySelector('#ivCopy').onclick = () => navigator.clipboard.writeText(url).then(() => toast('Enlace copiado', 'ok'), fail);
+  body.querySelector('#ivSend')?.addEventListener('click', () => navigator.share({ title: 'GameShelf', text, url }).catch(e => { if (e.name !== 'AbortError') fail(e); }));
+}
+
 export async function openShare() {
-  const { profile, mode } = info();
+  const { profile, mode, owner } = info();
+  if (mode === 'host' && owner) return openInvite();
   if (mode !== 'mine') return profile ? home() : openWelcome();
   if (!profile.games.length) { toast('Añade primero algún juego'); return openSearchAdd(); }
   const body = ui.openModal(`<h2>🔗 Compartir</h2>

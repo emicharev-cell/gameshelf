@@ -1,7 +1,7 @@
 // Catálogo ⇄ código corto de texto (GS1…), para enlaces y para publicar.
 // Cada juego ocupa muy poco porque la carátula y la fecha se omiten si son las de la lista de Nintendo (nid).
 // Lo que se lee de un código SIEMPRE pasa por sanitize.js.
-import { cleanCatalog, cleanAmiibo, str, day, STATUSES, FORMATS, SOURCES, MAX_GAMES } from './sanitize.js?v=202701011157';
+import { cleanCatalog, cleanAmiibo, str, day, STATUSES, FORMATS, SOURCES, MAX_GAMES } from './sanitize.js?v=202701011204';
 
 const PREFIX = 'GS1';
 const MAX_CODE = 400_000, MAX_JSON = 6_000_000;

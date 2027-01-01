@@ -1,10 +1,10 @@
 // GameShelf — frontend (vanilla JS, sin build).
-import { esc, toast, fileToDataUrl, debounce } from './lib.js?v=202701011157';
-import { api, load, claimFromHash, saveCreds, clearCreds, getCreds, hasCreds, editorLink, publicUrl, exportJSON, setSaveListener, checkWrite, REPO, initMode, info } from './backend.js?v=202701011157';
-import { PLAT, platStyle, coverSrc, fallbackCover, wireCovers } from './platforms.js?v=202701011157';
-import { renderAmiibo } from './amiibo.js?v=202701011157';
-import * as social from './social.js?v=202701011157';
-import { parseHours } from './util.js?v=202701011157';
+import { esc, toast, fileToDataUrl, debounce } from './lib.js?v=202701011204';
+import { api, load, claimFromHash, saveCreds, clearCreds, getCreds, hasCreds, editorLink, publicUrl, exportJSON, setSaveListener, checkWrite, REPO, initMode, info } from './backend.js?v=202701011204';
+import { PLAT, platStyle, coverSrc, fallbackCover, wireCovers } from './platforms.js?v=202701011204';
+import { renderAmiibo } from './amiibo.js?v=202701011204';
+import * as social from './social.js?v=202701011204';
+import { parseHours } from './util.js?v=202701011204';
 
 // ---------------------------------------------------------------- Estado
 const STATUS = {
@@ -149,7 +149,7 @@ async function boot() {
   // Los enlaces de amigos van tras la #: al cambiarla se abre la otra estantería desde cero
   window.addEventListener('hashchange', () => { if (/^#(s=|u=|host|k=)/.test(location.hash)) location.reload(); });
   social.setup({
-    openModal, closeModal, openGameForm, openImport, openDetail, fmtH, statuses: STATUS, formats: FORMAT,
+    openModal, closeModal, openGameForm, openImport, openDetail, fmtH, qrDataUrl, statuses: STATUS, formats: FORMAT,
     refresh: async () => { state.games = await api('/api/games'); state.retro = await api('/api/retro'); render(true); },
   });
   if (broken) openModal(`<h2>No pude abrir esta estantería</h2><div class="callout bad">${esc(broken.message)}</div>`);

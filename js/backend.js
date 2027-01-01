@@ -7,15 +7,15 @@
 // · Tres modos (v2): 'host' = la estantería del dueño de la web (lo de arriba), 'mine' = la estantería de cualquier
 //   otra persona, guardada en SU navegador (store.js), y 'view' = la de un amigo, en solo lectura.
 // Expone api(url, {method, body}) con las mismas rutas que tenía el servidor Node, para que la UI no cambie.
-import { normalizePlatform, normTitle, bestMatch, round1, parseHours } from './util.js?v=202701011157';
-import { parseCSV, parseRetroArch, parseExophase } from './importers.js?v=202701011157';
-import { searchCovers } from './covers.js?v=202701011157';
-import * as store from './store.js?v=202701011157';
-import { cleanCatalog, cleanAmiibo, cleanRetro, str } from './sanitize.js?v=202701011157';
-import { encode, decode } from './codec.js?v=202701011157';
-import { loadList } from './gamelist.js?v=202701011157';
-import { fetchExo, planSync, isRetroApp, retroApp } from './exophase.js?v=202701011157';
-import { identifyItem, identifyShelf, setVisionKey, visionAvailable } from './vision.js?v=202701011157';
+import { normalizePlatform, normTitle, bestMatch, round1, parseHours } from './util.js?v=202701011204';
+import { parseCSV, parseRetroArch, parseExophase } from './importers.js?v=202701011204';
+import { searchCovers } from './covers.js?v=202701011204';
+import * as store from './store.js?v=202701011204';
+import { cleanCatalog, cleanAmiibo, cleanRetro, str } from './sanitize.js?v=202701011204';
+import { encode, decode } from './codec.js?v=202701011204';
+import { loadList } from './gamelist.js?v=202701011204';
+import { fetchExo, planSync, isRetroApp, retroApp } from './exophase.js?v=202701011204';
+import { identifyItem, identifyShelf, setVisionKey, visionAvailable } from './vision.js?v=202701011204';
 
 // ---------------------------------------------------------------- Configuración del repo
 const DEFAULT = { owner: 'emicharev-cell', repo: 'gameshelf', branch: 'main' };
